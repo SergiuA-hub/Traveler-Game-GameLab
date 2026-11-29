@@ -20,6 +20,8 @@ public class GameServices : MonoBehaviour
     public OrchardManager orchadManager;
     public SoundManager soundManager;
     public WeatherVisualManager weatherVisual;
+    public SaboteurManager saboteurManager;
+
     public UiManager uiManager;
 
     [Header("UI")]
