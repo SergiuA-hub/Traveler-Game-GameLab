@@ -29,6 +29,7 @@ public class GameServices : MonoBehaviour
     public TraderNpcUI traderNpcUI;
     public BarterNpcUI barterNpcUI;
     public InformerNpcUI informerNpcUI;
+    public BuyerNpcUI buyerNpcUI;
     public CityUI cityUI;
 
     [Header("Player")]

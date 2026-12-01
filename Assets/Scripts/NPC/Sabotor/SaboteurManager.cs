@@ -23,7 +23,7 @@ public class SaboteurManager : MonoBehaviour
     void Start()
     {
         saboteurCost = 1f;
-        saboteurNpc.GetComponent<Npc>().setNpcManager(GameServices.Instance.npcManager, GameServices.Instance.timeManager);
+        saboteurNpc.GetComponent<Npc>().setNpcManager();
 
         GameServices.Instance.timeManager.onDayChanged.AddListener(dayChanged);
     }

@@ -7,6 +7,7 @@ public class PlayerMovement_M : MonoBehaviour
     private Player_M player;
     public Transform chatBubbleCanvas;
     public bool typing = false;
+    private bool isMoving;
     private void Start()
     {
         player = GetComponent<Player_M>();
@@ -26,7 +27,7 @@ public class PlayerMovement_M : MonoBehaviour
         if (player.isRooted() || typing)
             moveInput = Vector2.zero;
 
-        bool isMoving = moveInput.sqrMagnitude > 0.001f;
+        isMoving = moveInput.sqrMagnitude > 0.001f;
 
         // Base speed calculation
         if (!HasStamina())
@@ -48,8 +49,8 @@ public class PlayerMovement_M : MonoBehaviour
         player.stats.moveSpeed = Mathf.Max(0f, player.stats.baseSpeed * modifierSpeed);
 
         // Actual current speed (zero when stationary)
-        player.stats.currentSpeed = isMoving ? player.stats.moveSpeed : 0f;        
-        
+        player.stats.currentSpeed = isMoving ? player.stats.moveSpeed : 0f;
+        isMoving = isMoving && player.stats.currentSpeed > 0.001f;
         // Apply movement
         player.rb.MovePosition( player.rb.position + moveInput * player.stats.currentSpeed * Time.fixedDeltaTime);
         
@@ -95,14 +96,6 @@ public class PlayerMovement_M : MonoBehaviour
     //Publics
     public bool IsMoving()
     {
-        Vector2 inputMove = player.gameInput.GetMoveVectorNormalized();
-        if (inputMove.magnitude > 0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        return isMoving;
     }
 }
