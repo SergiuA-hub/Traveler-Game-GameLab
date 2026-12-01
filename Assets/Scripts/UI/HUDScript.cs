@@ -17,6 +17,7 @@ public class HUDScript : MonoBehaviour
     [SerializeField] private GameObject HUD;
     [SerializeField] private GameObject CityUI;
     [SerializeField] private GameInput gameInput;
+    public DangerMeter WildMeter;
 
     //Stamina
     public Slider staminaSlider;
@@ -53,6 +54,7 @@ public class HUDScript : MonoBehaviour
     public GameObject level3BuffPanel;
     public GameObject level4BuffPanel;
     public GameObject level5BuffPanel;
+
 
     [SerializeField] private GameObject PauseMenu;
     public bool isGamePaused =false;

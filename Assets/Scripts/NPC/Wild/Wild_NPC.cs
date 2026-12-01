@@ -1,6 +1,5 @@
-
 using System.Collections;
-using UnityEditor.ShaderGraph.Internal;
+using Unity.VisualScripting;
 using UnityEngine;
 
 enum Wild_NPC_State
@@ -11,6 +10,7 @@ enum Wild_NPC_State
     JumpAttack,
     Chase,
     Return,
+    Stun
 
 }
 public class Wild_NPC : MonoBehaviour
@@ -34,7 +34,8 @@ public class Wild_NPC : MonoBehaviour
     [Header("Attack")]
     [SerializeField] private bool isAttcking;
     [SerializeField] private float jumpAttackCharge;
-    //Secundele inainte sa sara
+   
+    //Time Before the jump
     [SerializeField] private float prepareJumpAttackTime;
     [SerializeField] private Coroutine jumpCoroutine;
 
@@ -49,6 +50,8 @@ public class Wild_NPC : MonoBehaviour
     [SerializeField] private float attackRange;
     [SerializeField] private float chaseDistance;
     [SerializeField] private Collider2D patrolArea;
+    //Not the go to areas 
+    [SerializeField] private Collider2D[] safeAreas;
 
     //Test
 
@@ -90,7 +93,7 @@ public class Wild_NPC : MonoBehaviour
                 Debug.LogError("No state is set");
                 break;
         }
-
+        
     }
     private void Idle()
     {
@@ -173,7 +176,7 @@ public class Wild_NPC : MonoBehaviour
         attackVFX.Play();
 
         StartCoroutine(WaitforVFX());
-        //After the vfx
+        
         
         GameServices.Instance.player.spriteContainer.gameObject.SetActive(true);
         npcRenderer.gameObject.SetActive(true);
@@ -226,6 +229,7 @@ public class Wild_NPC : MonoBehaviour
 
     
  
+    //Zone taking
     private Vector2 GetRandomPoint()
     {
         Bounds bounds = patrolArea.bounds;
@@ -234,9 +238,23 @@ public class Wild_NPC : MonoBehaviour
             Vector2 p = new Vector2(Random.Range(bounds.min.x, bounds.max.x),
                                     Random.Range(bounds.min.y, bounds.max.y));
 
+            
             if (patrolArea.OverlapPoint(p)) return p;
         }
         return bounds.center;
+    }
+
+    private bool IsSafe(Vector2 p)
+    {
+        foreach(Collider2D zone in safeAreas)
+        {
+            if( zone != null && zone.OverlapPoint(p))
+            {
+                return false;
+            }
+            
+        }
+        return true;
     }
 
     private float DistanceFromPlayer()
