@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class SignatureLine : Graphic
 {
+    public float signatureAuthenticity = 100f;
+
     [Header("Line Settings")]
     public float thickness = 3f;
     public float minPointDistance = 1f;

@@ -369,6 +369,18 @@ public class SoundManager : MonoBehaviour
         specialSoundsSource.Play();
     }
 
+    public void playSound(AudioClip clip, AudioSource source)
+    {
+        source.clip = clip;
+        source.loop = false;
+        source.Play();
+    }
+
+    public void stopSound(AudioSource source)
+    {
+        source.Stop();
+    }
+
     public void UISound(AudioClip clip)
     {
         uiSoundSource.clip = clip;

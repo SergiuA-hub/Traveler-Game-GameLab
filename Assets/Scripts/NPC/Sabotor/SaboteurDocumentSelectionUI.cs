@@ -11,16 +11,26 @@ public class SaboteurDocumentSelectionUI : MonoBehaviour
     public Button forgeSignature;
     public GameObject UnsignedSignaturePanel;
     public GameObject signaturePanel;
+    public GameObject orderSuccessRatePanel;
+    public TMP_Text orderSuccessRateText;
+    //public SignatureLine finalSignature;
     public GameObject arrowSequencePanel;
     public SignatureManager signatureManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
+    {
+        resetDocument();
+    }
+
+    public void resetDocument()
     {
         UnsignedSignaturePanel.SetActive(true);
         signaturePanel.SetActive(false);
         forgeSignature.gameObject.SetActive(true);
         arrowSequencePanel.SetActive(false);
         forgetyStatus.SetActive(false);
+        orderSuccessRatePanel.SetActive(false);
+        forgeSignature.interactable = false;
 
         settlementsList.ClearOptions();
 
@@ -35,6 +45,19 @@ public class SaboteurDocumentSelectionUI : MonoBehaviour
 
         settlementsList.value = 0;
         settlementsList.RefreshShownValue();
+
+        settlementsList.value = 0;
+        resourcesList.value = 0;
+        operationList.value = 0;
+
+        settlementsList.interactable = true;
+        resourcesList.interactable = true;
+        operationList.interactable = true;
+    }
+
+    private void OnEnable()
+    {
+        resetDocument();
     }
 
     public void settlementSelected()
@@ -64,13 +87,14 @@ public class SaboteurDocumentSelectionUI : MonoBehaviour
         }
 
         resourcesList.value = 0;
+        operationList.value = 0;
         resourcesList.RefreshShownValue();
     }
 
     public void resourceDropdownSelected()
     {
         forgeSignature.interactable = resourcesList.value != 0 && operationList.value != 0;
-
+        operationList.value = 0;
     }
 
     public void operationDropdownSelected()
@@ -86,6 +110,31 @@ public class SaboteurDocumentSelectionUI : MonoBehaviour
         signaturePanel.SetActive(true);
         arrowSequencePanel.SetActive(true);
         signatureManager.StartSignature();
+
+        settlementsList.interactable = false;
+        resourcesList.interactable = false;
+        operationList.interactable = false;
+
+        string selectedSettlement = settlementsList.options[settlementsList.value].text;
+        string selectedResource = resourcesList.options[resourcesList.value].text;
+        string selectedOperation = operationList.options[operationList.value].text;
+        GameServices.Instance.saboteurManager.setOrderDetails(selectedSettlement, selectedResource, selectedOperation);
+    }
+
+    public void finalizeSignature()
+    {
+        arrowSequencePanel.SetActive(false);
+        forgeSignature.gameObject.SetActive(false);
+        orderSuccessRatePanel.SetActive(true);
+        forgetyStatus.SetActive(false);
+
+        orderSuccessRateText.text = $"Document Success Rate: {GameServices.Instance.saboteurManager.getDocumentSuccessRate() * 100f:F0}%";
+    }
+
+    public void submitorder()
+    {
+        this.gameObject.SetActive(false);
+        GameServices.Instance.saboteurManager.finalizeContract();
     }
 
     // Update is called once per frame

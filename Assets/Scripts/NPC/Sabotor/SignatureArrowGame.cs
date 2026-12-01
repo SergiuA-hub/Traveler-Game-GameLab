@@ -39,7 +39,7 @@ public class SignatureArrowGame : MonoBehaviour
     [Header("Forgery Quality")]
     public TMP_Text forgeryStatus;
 
-    public float forgeryPercentage = 100f;
+    //public float forgeryPercentage = 100f;
     public float missPenalty = 5f;
     public float hitPenalty = 1f;
 
@@ -314,15 +314,21 @@ public class SignatureArrowGame : MonoBehaviour
 
     private void UpdateForgeryQuality()
     {
-        forgeryPercentage = Mathf.Clamp(
+        GameServices.Instance.saboteurManager.forgedSignature.signatureAuthenticity = Mathf.Clamp(
             100f - missedHits * missPenalty
                  - goodHits * hitPenalty,
             0f,
             100f
         );
+       // forgeryPercentage = Mathf.Clamp(
+       //     100f - missedHits * missPenalty
+       //          - goodHits * hitPenalty,
+       //     0f,
+       //     100f
+       //);
 
         forgeryStatus.text =
-            $"Forgery Quality: {forgeryPercentage:F0}%";
+            $"Forgery Quality: {GameServices.Instance.saboteurManager.forgedSignature.signatureAuthenticity:F0}%";
     }
 
     public void FinishGame()
@@ -342,7 +348,7 @@ public class SignatureArrowGame : MonoBehaviour
             $"Perfect: {perfectHits} | " +
             $"Good: {goodHits} | " +
             $"Missed: {missedHits} | " +
-            $"Forgery Quality: {forgeryPercentage:F0}%"
+            $"Forgery Quality: {GameServices.Instance.saboteurManager.forgedSignature.signatureAuthenticity:F0}%"
         );
     }
 }

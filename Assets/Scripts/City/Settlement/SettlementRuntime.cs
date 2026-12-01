@@ -143,6 +143,78 @@ public class SettlementRuntime
         return 0;
     }
 
+    public void operateStock(string resourceName, float percentage)
+    {
+        foreach (var res in settlementStock)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                res.amount *= percentage;
+                break;
+            }
+        }
+    }
+
+    public void setMaxStock(string resourceName)
+    {
+        float maxStock = 0;
+        foreach (var res in defaultSettlementData.production)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                maxStock = res.maxStock;
+                break;
+            }
+        }
+
+        foreach (var res in defaultSettlementData.consumption)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                maxStock = res.maxStock;
+                break;
+            }
+        }
+
+        foreach(var res in settlementStock)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                res.amount = maxStock;
+                break;
+            }
+        }
+    }
+
+    public void setMinStock(string resourceName)
+    {
+        float minStock = 0;
+        foreach (var res in defaultSettlementData.production)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                minStock = res.minStock;
+                break;
+            }
+        }
+        foreach (var res in defaultSettlementData.consumption)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                minStock = res.minStock;
+                break;
+            }
+        }
+        foreach (var res in settlementStock)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                res.amount = minStock;
+                break;
+            }
+        }
+    }
+
     public void increaseStock(ResourceSO res, int amount)
     {
         foreach (var r in settlementStock)

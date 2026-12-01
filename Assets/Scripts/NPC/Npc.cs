@@ -94,6 +94,7 @@ public class Npc : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         if (other.name.Contains("Player"))
         {
+            Debug.Log("Player entered NPC range");
             npcManager.playerInRange(this);
         }
         

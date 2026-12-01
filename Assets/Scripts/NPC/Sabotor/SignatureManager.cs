@@ -37,7 +37,9 @@ public class SignatureManager : MonoBehaviour
     {
         if (signaturePath.childCount < 2)
             return;
+        GameServices.Instance.saboteurManager.forgedSignature = signatureLine;
 
+        signatureLine.signatureAuthenticity = 100f;
         // Initialize timer
         timeRemaining = Mathf.Max(signatureDuration, 0.01f);
 
@@ -210,5 +212,7 @@ public class SignatureManager : MonoBehaviour
         arrowGame.FinishGame();
 
         Debug.Log("Signature completed");
+
+        GameServices.Instance.saboteurManager.showFinalContract(signatureLine);
     }
 }
