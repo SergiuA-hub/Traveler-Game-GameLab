@@ -60,6 +60,17 @@ MonoBehaviour:
     tier4_price_stock: 14
     tier5_price_stock: 30
     licenseCost: 0
+  - resource: {fileID: 11400000, guid: f752897a88622474a9161866b5b5db85, type: 2}
+    dailyChange: 2
+    startingStock: 14
+    minStock: 1
+    maxStock: 30
+    tier1_price_stock: 6
+    tier2_price_stock: 10
+    tier3_price_stock: 14
+    tier4_price_stock: 28
+    tier5_price_stock: 30
+    licenseCost: -1
   itemsShopSO:
   - {fileID: 11400000, guid: ee74e63db67958a45886689fba9bccec, type: 2}
   availableUpgrades:

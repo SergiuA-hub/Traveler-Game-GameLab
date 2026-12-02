@@ -137,14 +137,17 @@ MonoBehaviour:
     tier4_price_stock: 42
     tier5_price_stock: 90
     licenseCost: -1
-  itemsShop:
-  - weight: 0
-    volume: 0
-    cargoSO: {fileID: 0}
-    upgradesSpaces: 0
-    Upgrades: []
-    category: 0
-    type: 0
+  - resource: {fileID: 11400000, guid: b4a1567e34bf82042bf276fd1ef115fa, type: 2}
+    dailyChange: 2
+    startingStock: 14
+    minStock: 1
+    maxStock: 30
+    tier1_price_stock: 6
+    tier2_price_stock: 10
+    tier3_price_stock: 14
+    tier4_price_stock: 28
+    tier5_price_stock: 30
+    licenseCost: -1
   itemsShopSO:
   - {fileID: 11400000, guid: ee74e63db67958a45886689fba9bccec, type: 2}
   - {fileID: 11400000, guid: 430f33826f9ed7140bf686cffa1873c4, type: 2}
@@ -157,7 +160,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: be7cf4d0e90678c429e1f6a63ef19b0b, type: 2}
   - {fileID: 11400000, guid: fd628540864d6894d86c83875c558ddb, type: 2}
   - {fileID: 11400000, guid: e447fe32f77bc3a4a92773d1f5089094, type: 2}
-  upgradeShop: []
   Licenses_Shop:
   - {fileID: 11400000, guid: 3e84318eabfc8434ea48984f824ef170, type: 2}
   - {fileID: 11400000, guid: ffc182ba0854de74d8f2866dcdb08b2f, type: 2}
