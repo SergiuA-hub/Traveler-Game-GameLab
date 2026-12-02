@@ -10,7 +10,8 @@ enum Wild_NPC_State
     JumpAttack,
     Chase,
     Return,
-    Stun
+    Stun,
+    GetAwayFromPlayer
 
 }
 public class Wild_NPC : MonoBehaviour
@@ -39,6 +40,13 @@ public class Wild_NPC : MonoBehaviour
     [SerializeField] private float prepareJumpAttackTime;
     [SerializeField] private Coroutine jumpCoroutine;
 
+    [Header("Get away from the player")]
+    //Nota : adauga un vector3 pentru pozitia a ce vrei sa se indeparteze 
+    [SerializeField] private Vector3 awayDir;
+    [SerializeField] private float spreadAngle;
+    [SerializeField] private float minDist;
+    [SerializeField] private float maxDist;
+
     [Header("Components")]
     [SerializeField] private Wild_NPC_State currentState;
     [SerializeField] private ParticleSystem chargeVFX;
@@ -50,10 +58,6 @@ public class Wild_NPC : MonoBehaviour
     [SerializeField] private float attackRange;
     [SerializeField] private float chaseDistance;
     [SerializeField] private Collider2D patrolArea;
-    //Not the go to areas 
-    [SerializeField] private Collider2D[] safeAreas;
-
-    //Test
 
     private void Awake()
     {
@@ -62,8 +66,14 @@ public class Wild_NPC : MonoBehaviour
     }
     private void Update()
     {
+
+        HandleStates(currentState);
         
-        switch (currentState)
+    }
+
+    private void HandleStates(Wild_NPC_State state)
+    {
+        switch (state)
         {
             case Wild_NPC_State.Idle:
                 Idle();
@@ -81,19 +91,40 @@ public class Wild_NPC : MonoBehaviour
                 SpecialAttack();
                 break;
 
-            case Wild_NPC_State.Chase: 
+            case Wild_NPC_State.Chase:
                 Chase();
                 break;
-            
+
             case Wild_NPC_State.Return:
                 Return();
                 break;
 
-                default:
+            case Wild_NPC_State.GetAwayFromPlayer:
+                GetAwayFromPlayer(minDist, maxDist, spreadAngle);
+                break;
+
+            case Wild_NPC_State.Stun:
+                
+                break;
+
+            default:
                 Debug.LogError("No state is set");
                 break;
         }
-        
+
+        //When player is roted so it's the npc OR player is camping
+        if (GameServices.Instance.player.isRooted() || GameServices.Instance.player.isCamping == true)
+        {
+            currentState = Wild_NPC_State.Idle;
+        }
+
+        //Player is in city so the npc cant show up in the camera
+
+        if (!CanChase() && DistanceFromPlayer() <= chaseDistance )
+        {
+            ChangeState(Wild_NPC_State.GetAwayFromPlayer);
+        }
+
     }
     private void Idle()
     {
@@ -119,10 +150,11 @@ public class Wild_NPC : MonoBehaviour
     }
     private void Patrol()
     {
-        if(DistanceFromPlayer()<= chaseDistance)
+        if(DistanceFromPlayer()<= chaseDistance && CanChase())
         {
             ChangeState(Wild_NPC_State.Chase);
         }
+        
         if (!isMoving)
         {
             targetPos = GetRandomPoint();
@@ -145,6 +177,8 @@ public class Wild_NPC : MonoBehaviour
         {
             ChangeState(Wild_NPC_State.Return);
         }
+
+        
 
         if (DistanceFromPlayer() >= chaseDistance )
         {
@@ -220,6 +254,36 @@ public class Wild_NPC : MonoBehaviour
         transform.position = Vector2.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
     }
 
+    private void GetAwayFromPlayer(float minDist,float maxDist,float spreadAngle)
+    {
+        if (awayDir == Vector3.zero)
+        {
+            //Logica de fuga
+            awayDir = transform.position - GameServices.Instance.player.transform.position;
+            awayDir.Normalize();
+
+
+            float angle = Random.Range(-spreadAngle, spreadAngle);
+            awayDir = Quaternion.Euler(0, angle, 0) * awayDir;
+
+            float dist = Random.Range(minDist, maxDist);
+
+
+
+            awayDir += transform.position;
+        }
+
+        transform.position = Vector2.MoveTowards(transform.position, awayDir, moveSpeed * Time.deltaTime);
+
+        if(DistanceFromObjective(awayDir) <= 1)
+        {
+            awayDir = Vector3.zero;
+            ChangeState(Wild_NPC_State.Idle);
+        }
+    }
+
+    //More functions 
+
 
     
     private void ChangeState(Wild_NPC_State newState)
@@ -244,15 +308,13 @@ public class Wild_NPC : MonoBehaviour
         return bounds.center;
     }
 
-    private bool IsSafe(Vector2 p)
+    
+
+    private bool CanChase()
     {
-        foreach(Collider2D zone in safeAreas)
+        if(GameServices.Instance.campManager.campButton.interactable == false) 
         {
-            if( zone != null && zone.OverlapPoint(p))
-            {
-                return false;
-            }
-            
+            return false;
         }
         return true;
     }
@@ -263,6 +325,13 @@ public class Wild_NPC : MonoBehaviour
         float target = Vector3.Distance(playerPos , transform.position);
         return target;
     }
+
+    private float DistanceFromObjective(Vector3 objective)
+    {   
+        float target = Vector3.Distance(objective, transform.position);
+        return target;
+    }
+    
 
     //Pentru special attack
     private IEnumerator Wait()
