@@ -52,9 +52,9 @@ public class PlayerMovement_M : MonoBehaviour
         player.stats.currentSpeed = isMoving ? player.stats.moveSpeed : 0f;
         isMoving = isMoving && player.stats.currentSpeed > 0.001f;
         // Apply movement
-        player.rb.MovePosition( player.rb.position + moveInput * player.stats.currentSpeed * Time.fixedDeltaTime);
-        
-        if (moveInput.x < -0.01f) 
+        player.rb.MovePosition(player.rb.position + moveInput * player.stats.currentSpeed * Time.fixedDeltaTime);
+
+        if (moveInput.x < -0.01f)
         {
             player.transform.localScale = new Vector3(
                 Mathf.Abs(player.transform.localScale.x),
@@ -78,8 +78,16 @@ public class PlayerMovement_M : MonoBehaviour
                         Mathf.Sign(player.transform.localScale.x);
 
         chatBubbleCanvas.localScale = bubbleScale;
-    }
 
+        if (isMoving)
+        {
+            player.sound.walk();
+        }
+        else
+        {
+            player.sound.stopWalk();
+        }
+    }
 
     public bool HasStamina()
     {

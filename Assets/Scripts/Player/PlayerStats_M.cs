@@ -16,6 +16,7 @@ public class PlayerStats_M : MonoBehaviour
     [Header("SpeedModifier")]
     public float staminaSpeedModifier;
     public float terrainSpeedModifier;
+    public bool offRoad = false;
     public float consumableSpeedModifier;
     public float WEATHER_SPEED_MODIFIER;
 

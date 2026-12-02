@@ -1,4 +1,5 @@
 using System.Net.Mail;
+using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ public class Player_M : MonoBehaviour
     public Talk talk;
     public TraderNotes notes;
     public PlayerVisual_M visual;
+    public PlayerSound sound;
     public Rigidbody2D rb;
     public GameInput gameInput;
     public TimeManager timeManager;      
@@ -40,6 +42,7 @@ public class Player_M : MonoBehaviour
         notes = GetComponent<TraderNotes>();
         //visual = GetComponent<PlayerVisual_M>();
         talk = GetComponent<Talk>();
+        sound = GetComponent<PlayerSound>();
         //OtherComponents
         rb = GetComponent<Rigidbody2D>();
 
