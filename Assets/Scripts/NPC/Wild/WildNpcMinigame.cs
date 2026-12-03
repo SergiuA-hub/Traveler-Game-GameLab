@@ -6,16 +6,12 @@ public class WildNpcMinigame : MonoBehaviour
     //zoom in camera 
     [Header("Camera")]
     [SerializeField] private float targetZoom =2f;
-    [SerializeField] private float zoomSpeed = 0.2f;
-    //UI for   'A' and  'D'
+    [SerializeField] private float zoomSpeed = 3f;
+    
 
     [Header("Components")]
     [SerializeField] private GameObject minigameUI;
-    
-
-    private void Awake()
-    {
-    }
+   
     public void StartMinigame()
     {
         //Zoom in 
@@ -38,7 +34,7 @@ public class WildNpcMinigame : MonoBehaviour
 
         //Set UI
         minigameUI.SetActive(false);
-        Time.timeScale = 0.5f;
+        Time.timeScale = 1f;
         GameServices.Instance.gameInput.SetMappingForPlayer();
     }
 

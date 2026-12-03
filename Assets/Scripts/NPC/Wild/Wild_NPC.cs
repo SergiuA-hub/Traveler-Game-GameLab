@@ -92,7 +92,7 @@ public class Wild_NPC : MonoBehaviour
 
         Player_M player = GameServices.Instance.player;
         player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + Vector3.left, 3 * Time.deltaTime);
-       
+
         GameServices.Instance.wildNpcMinigame.StopMinigame();
         ChangeState(Wild_NPC_State.Stun);
     }
