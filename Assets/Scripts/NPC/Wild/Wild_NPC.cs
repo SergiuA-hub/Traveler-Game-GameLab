@@ -31,14 +31,15 @@ public class Wild_NPC : MonoBehaviour
     [SerializeField] private bool isMoving;
     [SerializeField] private float jumpAttackTimer;
 
-    
+
     [Header("Attack")]
+    [SerializeField] private float damage=10f;
     [SerializeField] private bool isAttcking;
     [SerializeField] private float jumpAttackCharge;
    
     //Time Before the jump
     [SerializeField] private float prepareJumpAttackTime;
-    [SerializeField] private Coroutine jumpCoroutine;
+    [SerializeField] private float delayJump;
 
     [Header("Get away from the player")]
     //Nota : adauga un vector3 pentru pozitia a ce vrei sa se indeparteze 
@@ -47,10 +48,15 @@ public class Wild_NPC : MonoBehaviour
     [SerializeField] private float minDist;
     [SerializeField] private float maxDist;
 
+    [Header("Stuned")]
+    [SerializeField] private float stunedTime;
+
     [Header("Components")]
     [SerializeField] private Wild_NPC_State currentState;
     [SerializeField] private ParticleSystem chargeVFX;
     [SerializeField] private ParticleSystem attackVFX;
+    
+    //More for animations
     [SerializeField] private SpriteRenderer npcRenderer;
 
 
@@ -66,9 +72,29 @@ public class Wild_NPC : MonoBehaviour
     }
     private void Update()
     {
-
+        GameServices.Instance.gameInput.OnRightPressed += GameInput_OnRightPressed;
+        GameServices.Instance.gameInput.OnLeftPressed += GameInput_OnLeftPressed;
         HandleStates(currentState);
         
+    }
+
+    private void GameInput_OnRightPressed(object sender, System.EventArgs e)
+    {
+        Player_M player = GameServices.Instance.player;
+        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + Vector3.right,3 * Time.deltaTime);
+
+        GameServices.Instance.wildNpcMinigame.StopMinigame();
+        ChangeState(Wild_NPC_State.Stun);
+    }
+
+    private void GameInput_OnLeftPressed(object sender, System.EventArgs e)
+    {
+
+        Player_M player = GameServices.Instance.player;
+        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + Vector3.left, 3 * Time.deltaTime);
+       
+        GameServices.Instance.wildNpcMinigame.StopMinigame();
+        ChangeState(Wild_NPC_State.Stun);
     }
 
     private void HandleStates(Wild_NPC_State state)
@@ -104,7 +130,7 @@ public class Wild_NPC : MonoBehaviour
                 break;
 
             case Wild_NPC_State.Stun:
-                
+                Stun();
                 break;
 
             default:
@@ -215,7 +241,7 @@ public class Wild_NPC : MonoBehaviour
         GameServices.Instance.player.spriteContainer.gameObject.SetActive(true);
         npcRenderer.gameObject.SetActive(true);
         GameServices.Instance.player.UnRoot();
-
+        GameServices.Instance.player.TakeDamage(damage);
 
 
         ChangeState(Wild_NPC_State.Return);
@@ -226,9 +252,10 @@ public class Wild_NPC : MonoBehaviour
     {
         //Wait a second and start VFX
         chargeVFX.Play();
-        jumpCoroutine = StartCoroutine(Wait());
+        GameServices.Instance.wildNpcMinigame.StartMinigame();
+        
         transform.position = Vector3.MoveTowards(transform.position, GameServices.Instance.player.transform.position, sprintSpeed * Time.deltaTime);
-        jumpCoroutine = StartCoroutine(Wait());
+       
         if (DistanceFromPlayer() <= attackRange)
         {
             ChangeState (Wild_NPC_State.Attack);
@@ -282,6 +309,16 @@ public class Wild_NPC : MonoBehaviour
         }
     }
 
+    private void Stun()
+    {
+        stunedTime -= Time.deltaTime;
+
+        if(stunedTime <= 0)
+        {
+            stunedTime = 0;
+            ChangeState(Wild_NPC_State.Idle);
+        }
+    }
     //More functions 
 
 
@@ -344,4 +381,5 @@ public class Wild_NPC : MonoBehaviour
     {
         yield return new WaitWhile(() => attackVFX.IsAlive(true));
     }
+
 }

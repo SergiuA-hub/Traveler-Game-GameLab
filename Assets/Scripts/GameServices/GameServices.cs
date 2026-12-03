@@ -17,6 +17,8 @@ public class GameServices : MonoBehaviour
     public EnvironmentManager environmentManager;
     public WizardManager wizardManager;
     public CargoManager cargoManager;
+    public WildNpcMinigame wildNpcMinigame;
+    public GameInput gameInput;
 
     public SoundManager soundManager;
     public WeatherVisualManager weatherVisual;
@@ -33,6 +35,7 @@ public class GameServices : MonoBehaviour
 
     [Header("Tools")]
     public Teleporter teleport;
+    public Camera main_camera;
     private void Awake()
     {
         if (Instance != null && Instance != this)
