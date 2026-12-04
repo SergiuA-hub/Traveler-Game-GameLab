@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5809181039806542517}
   - component: {fileID: 8495453380123177634}
   - component: {fileID: 199628006665285034}
+  - component: {fileID: 4145222979260633850}
   m_Layer: 0
   m_Name: Houses_1
   m_TagString: Untagged
@@ -104,6 +105,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &4145222979260633850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147989639971385247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 1
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -1.4070566, y: -0.92496115, z: 0}
+  - {x: -1.3935685, y: 0.19145748, z: 0}
+  - {x: -1.5838661, y: 0.26464918, z: 0}
+  - {x: -0.5726707, y: 1.5983248, z: 0}
+  - {x: 0.7702873, y: 0.92496115, z: 0}
+  - {x: 1.4828663, y: 0.4329901, z: 0}
+  - {x: 1.4389513, y: 0.27196836, z: 0}
+  - {x: 1.4509702, y: -0.88104576, z: 0}
+  - {x: -0.0029258728, y: -1.5358669, z: 0}
+  m_ShapePathHash: 548015719
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: -0.050499916, y: 0.0312289, z: 0}
+      m_Extent: {x: 1.5333662, y: 1.5670958, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.1
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.1
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.1
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 8495453380123177634}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &450876619225588918
 GameObject:
   m_ObjectHideFlags: 0
@@ -117,6 +175,7 @@ GameObject:
   - component: {fileID: 8718788587391197802}
   - component: {fileID: 1877765738145269685}
   - component: {fileID: 496210463123647187}
+  - component: {fileID: 8078630326433120705}
   m_Layer: 0
   m_Name: WelcomeSign_0
   m_TagString: Untagged
@@ -271,6 +330,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &8078630326433120705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450876619225588918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -0.48583364, y: -1.3190928, z: 0}
+  - {x: -0.47473717, y: -0.6337815, z: 0}
+  - {x: -0.6323633, y: -0.70177704, z: 0}
+  - {x: -0.7312665, y: -0.6492349, z: 0}
+  - {x: -0.7218313, y: 0.4208181, z: 0}
+  - {x: -0.63514805, y: 0.70281196, z: 0}
+  - {x: -0.53712463, y: 0.898859, z: 0}
+  - {x: -0.30431843, y: 1.105117, z: 0}
+  - {x: -0.09806061, y: 1.2235622, z: 0}
+  - {x: 0.110239506, y: 1.313417, z: 0}
+  - {x: 0.2797389, y: 1.3522182, z: 0}
+  - {x: 0.45740652, y: 1.3460915, z: 0}
+  - {x: 0.57789373, y: 1.2317307, z: 0}
+  - {x: 0.68204355, y: 1.0785689, z: 0}
+  - {x: 0.7136626, y: 0.9436104, z: 0}
+  - {x: 0.72288656, y: 0.28416955, z: 0}
+  - {x: 0.71676016, y: -0.038491428, z: 0}
+  - {x: 0.58401966, y: -0.1405986, z: 0}
+  - {x: 0.57789326, y: -0.90436566, z: 0}
+  - {x: 0.54317665, y: -0.95133543, z: 0}
+  - {x: 0.4502244, y: -0.9599479, z: 0}
+  - {x: 0.39375448, y: -0.9057642, z: 0}
+  - {x: 0.39066315, y: -0.22889763, z: 0}
+  - {x: 0.038321972, y: -0.37725195, z: 0}
+  - {x: -0.28002214, y: -0.55342275, z: 0}
+  - {x: -0.2862029, y: -1.2951944, z: 0}
+  - {x: -0.3758335, y: -1.3570085, z: 0}
+  m_ShapePathHash: -918907929
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: -0.004189968, y: -0.002395153, z: 0}
+      m_Extent: {x: 0.72707653, y: 1.3546133, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.07
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.07
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.07
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 4202988651769798081}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &2916334855787548821
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,6 +543,7 @@ GameObject:
   - component: {fileID: 8369116639672677159}
   - component: {fileID: 7394465342342410459}
   - component: {fileID: 9088804247415219878}
+  - component: {fileID: 8519934614661167372}
   m_Layer: 0
   m_Name: Houses_1 (3)
   m_TagString: Untagged
@@ -502,6 +637,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &8519934614661167372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7422160873801188425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: 0.020182371, y: -1.5690479, z: 0}
+  - {x: -1.4802477, y: -0.91946983, z: 0}
+  - {x: -1.3888669, y: 0.178406, z: 0}
+  - {x: -1.5861573, y: 0.29766238, z: 0}
+  - {x: -0.55415463, y: 1.5931559, z: 0}
+  - {x: 0.8438072, y: 0.9490689, z: 0}
+  - {x: 1.4952126, y: 0.42208874, z: 0}
+  - {x: 1.4220219, y: 0.23910952, z: 0}
+  - {x: 1.4290137, y: -0.87372684, z: 0}
+  m_ShapePathHash: 1693529997
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: -0.045472383, y: 0.0120539665, z: 0}
+      m_Extent: {x: 1.5406849, y: 1.5811019, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.1
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.1
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.1
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 7394465342342410459}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &7885025246028603057
 GameObject:
   m_ObjectHideFlags: 0
@@ -513,6 +705,7 @@ GameObject:
   - component: {fileID: 3679289389450247461}
   - component: {fileID: 4073336881068709880}
   - component: {fileID: 2229112258828177828}
+  - component: {fileID: 1574820819938882664}
   m_Layer: 0
   m_Name: Houses_1 (2)
   m_TagString: Untagged
@@ -606,6 +799,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &1574820819938882664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7885025246028603057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 2
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: 1.4216945, y: -0.88836527, z: 0}
+  - {x: 1.3704603, y: 0.29551208, z: 0}
+  - {x: 1.4911447, y: 0.40949392, z: 0}
+  - {x: 0.86169577, y: 0.9364741, z: 0}
+  - {x: -0.5726707, y: 1.605644, z: 0}
+  - {x: -1.5682683, y: 0.32166386, z: 0}
+  - {x: -1.3852892, y: 0.17527997, z: 0}
+  - {x: -1.421694, y: -0.9688766, z: 0}
+  - {x: -0.053199768, y: -1.5227668, z: 0}
+  m_ShapePathHash: -1933961815
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: -0.03856182, y: 0.04143858, z: 0}
+      m_Extent: {x: 1.5297065, y: 1.5642054, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.1
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.1
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.1
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 4073336881068709880}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &8996684661063310268
 GameObject:
   m_ObjectHideFlags: 0
@@ -617,6 +867,7 @@ GameObject:
   - component: {fileID: 524312035051760505}
   - component: {fileID: 3594980274593361336}
   - component: {fileID: 8286728945537953320}
+  - component: {fileID: 3778049927956360572}
   m_Layer: 0
   m_Name: Houses_1 (1)
   m_TagString: Untagged
@@ -710,3 +961,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &3778049927956360572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8996684661063310268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -1.4143746, y: -0.9542379, z: 0}
+  - {x: -1.3822434, y: 0.15614128, z: 0}
+  - {x: -1.5139885, y: 0.27324808, z: 0}
+  - {x: -0.52875566, y: 1.6349206, z: 0}
+  - {x: 0.8720615, y: 0.8734199, z: 0}
+  - {x: 1.538105, y: 0.36839724, z: 0}
+  - {x: 1.4063599, y: 0.26592886, z: 0}
+  - {x: 1.3924167, y: -0.8828738, z: 0}
+  - {x: 0.045689583, y: -1.569048, z: 0}
+  m_ShapePathHash: 115134591
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0.012058258, y: 0.032936215, z: 0}
+      m_Extent: {x: 1.5260468, y: 1.6019843, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.1
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.1
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.1
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 3594980274593361336}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
