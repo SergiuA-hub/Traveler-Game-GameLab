@@ -99,7 +99,11 @@ public class TraderNotesUI : MonoBehaviour
         filterResoruces();
     }
 
-
+    public void applyResourceFilter(string fitlerText)
+    {
+        searchInputField.text = fitlerText.Trim();
+        filterResoruces();
+    }
 
     public void refreshResList()
     {

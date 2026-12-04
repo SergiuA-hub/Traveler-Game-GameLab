@@ -20,6 +20,8 @@ public class GameServices : MonoBehaviour
     public OrchardManager orchadManager;
     public SoundManager soundManager;
     public WeatherVisualManager weatherVisual;
+    public SaboteurManager saboteurManager;
+
     public UiManager uiManager;
 
     [Header("UI")]
@@ -27,6 +29,7 @@ public class GameServices : MonoBehaviour
     public TraderNpcUI traderNpcUI;
     public BarterNpcUI barterNpcUI;
     public InformerNpcUI informerNpcUI;
+    public BuyerNpcUI buyerNpcUI;
     public CityUI cityUI;
 
     [Header("Player")]

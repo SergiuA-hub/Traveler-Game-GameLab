@@ -126,17 +126,6 @@ MonoBehaviour:
     tier4_price_stock: 7
     tier5_price_stock: 30
     licenseCost: -1
-  - resource: {fileID: 11400000, guid: b4a1567e34bf82042bf276fd1ef115fa, type: 2}
-    dailyChange: 2
-    startingStock: 14
-    minStock: 1
-    maxStock: 30
-    tier1_price_stock: 6
-    tier2_price_stock: 10
-    tier3_price_stock: 14
-    tier4_price_stock: 28
-    tier5_price_stock: 30
-    licenseCost: -1
   - resource: {fileID: 11400000, guid: d1f3bb36f003e6548976810a827c8c22, type: 2}
     dailyChange: 3
     startingStock: 20
@@ -147,6 +136,17 @@ MonoBehaviour:
     tier3_price_stock: 21
     tier4_price_stock: 42
     tier5_price_stock: 90
+    licenseCost: -1
+  - resource: {fileID: 11400000, guid: b4a1567e34bf82042bf276fd1ef115fa, type: 2}
+    dailyChange: 2
+    startingStock: 14
+    minStock: 1
+    maxStock: 30
+    tier1_price_stock: 6
+    tier2_price_stock: 10
+    tier3_price_stock: 14
+    tier4_price_stock: 28
+    tier5_price_stock: 30
     licenseCost: -1
   itemsShopSO:
   - {fileID: 11400000, guid: ee74e63db67958a45886689fba9bccec, type: 2}

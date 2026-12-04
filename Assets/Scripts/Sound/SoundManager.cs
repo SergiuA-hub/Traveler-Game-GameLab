@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 
 public class SoundManager : MonoBehaviour
 {
+    public bool backgroundMusicPlaying = false;
     [Header("Audio Sources")]
     public AudioSource introSoundSource;
     public AudioSource worldSfxEffect;
@@ -15,8 +16,10 @@ public class SoundManager : MonoBehaviour
     public AudioSource settlementSoundSource;
     public AudioSource playerSoundSource;
     public AudioSource uiSoundSource;
+    public AudioSource backgroundMusic;
     [Header("Intro")]
     public AudioClip introSoundClip;
+    public AudioClip backgroundMusicClip;
 
     [Header("World Sounds")]
     public List<AudioClip> birdsEffect;
@@ -62,6 +65,9 @@ public class SoundManager : MonoBehaviour
         else
         {
             introSoundSource = null;
+            
+            if (backgroundMusicPlaying)
+                startBackgroundMusic();
         }
     }
 
@@ -369,6 +375,18 @@ public class SoundManager : MonoBehaviour
         specialSoundsSource.Play();
     }
 
+    public void playSound(AudioClip clip, AudioSource source)
+    {
+        source.clip = clip;
+        source.loop = false;
+        source.Play();
+    }
+
+    public void stopSound(AudioSource source)
+    {
+        source.Stop();
+    }
+
     public void UISound(AudioClip clip)
     {
         uiSoundSource.clip = clip;
@@ -387,6 +405,18 @@ public class SoundManager : MonoBehaviour
         {
             introSoundSource = null;
             GameServices.Instance.player.UnRoot();
+            if(backgroundMusicPlaying)
+                startBackgroundMusic();
+        }
+    }
+
+    public void startBackgroundMusic()
+    {
+        if (backgroundMusic != null && backgroundMusicClip != null)
+        {
+            backgroundMusic.clip = backgroundMusicClip;
+            backgroundMusic.loop = true;
+            backgroundMusic.Play();
         }
     }
 

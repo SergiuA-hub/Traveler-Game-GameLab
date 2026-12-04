@@ -7,9 +7,6 @@ using UnityEngine.InputSystem;
 public class NpcManager : MonoBehaviour
 {
     public GameObject npcInteractButton;
-    private Player_M player;
-    private TimeManager timeManager;
-
     public List<StaticNPCSpawnPoint> staticSpawnPoints;
 
     public float npcVisibleDistance = 30f;
@@ -32,9 +29,6 @@ public class NpcManager : MonoBehaviour
 
     private void Start()
     {
-        player = GameServices.Instance.player;
-        timeManager = GameServices.Instance.timeManager;
-
         foreach (RoadPath road in roads)
         {
             road.Initialize();
@@ -53,7 +47,7 @@ public class NpcManager : MonoBehaviour
                 yield return new WaitForSeconds(initialSpawnDelay);
         }
 
-        timeManager.onHourChanged.AddListener(hourlNpcSpawnerCheck);
+        GameServices.Instance.timeManager.onHourChanged.AddListener(hourlNpcSpawnerCheck);
     }
 
     public void hourlNpcSpawnerCheck(DateTime time)
@@ -96,7 +90,7 @@ public class NpcManager : MonoBehaviour
             MoveNPC(aliveNPCs[i]);
         }
 
-        if (player.isCamping)
+        if (GameServices.Instance.player.isCamping)
             return;
 
         if (!optimizeNpcVizibility)
@@ -128,7 +122,7 @@ public class NpcManager : MonoBehaviour
     private void UpdateNPCVisibility(Npc npc)
     {
         float sqrDistance =
-            (npc.transform.position - player.transform.position).sqrMagnitude;
+            (npc.transform.position - GameServices.Instance.player.transform.position).sqrMagnitude;
 
         float maxDistanceSqr =
             npcVisibleDistance * npcVisibleDistance;
@@ -183,7 +177,7 @@ public class NpcManager : MonoBehaviour
         );
 
         Npc npc = npcObject.GetComponent<Npc>();
-        npc.setNpcManager(this, timeManager);
+        npc.setNpcManager();
 
         if (npc == null)
         {
@@ -272,7 +266,10 @@ public class NpcManager : MonoBehaviour
     public void InteractWithClosestNPC()
     {
         if (npcPlayerCanInteract.Count > 0)
+        {
+            Debug.Log("InteractWithClosestNPC");
             npcPlayerCanInteract[0].Interact();
+        }
     }
 
     public void playerEnteredArea(Season season)
@@ -287,7 +284,7 @@ public class NpcManager : MonoBehaviour
                     GameObject npcObject = Instantiate(spawnPoint.npcPrefab,spawnPoint.spawnPoint.transform);
                     npcObject.transform.localPosition= Vector3.zero;
                     Npc npc = npcObject.GetComponent<Npc>();
-                    npc.setNpcManager(this, timeManager);                
+                    npc.setNpcManager();
                     npc.animateIdle();
                 }
             }

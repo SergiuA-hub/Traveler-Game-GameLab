@@ -1530,7 +1530,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: Inventory.Array.size
-      value: 0
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: Inventory.Array.data[0].amount
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: Inventory.Array.data[1].amount
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: Inventory.Array.data[4].amount
@@ -1540,6 +1548,14 @@ PrefabInstance:
       propertyPath: Inventory.Array.data[5].amount
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: Inventory.Array.data[0].resourceSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 4ba6b85d27f214442a30c33be8df8e87, type: 2}
+    - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: Inventory.Array.data[1].resourceSO
+      value: 
+      objectReference: {fileID: 11400000, guid: b3aad3b0b4bbd164a86d75f59d54b84e, type: 2}
     - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: Inventory.Array.data[3].resourceSO
       value: 
@@ -1552,6 +1568,14 @@ PrefabInstance:
       propertyPath: Inventory.Array.data[5].resourceSO
       value: 
       objectReference: {fileID: 11400000, guid: 756e0e972a38b684196571473f7ae534, type: 2}
+    - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: Inventory.Array.data[0].averageValue
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: Inventory.Array.data[1].averageValue
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: Inventory.Array.data[4].averageValue
       value: 2
@@ -1721,6 +1745,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6078144872133176413}
     - target: {fileID: 8483883059455597435, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 1070303820948323279}
+    - target: {fileID: 8483883059455597435, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: stats
       value: 
       objectReference: {fileID: 3567988128967545564}
@@ -1786,11 +1814,14 @@ PrefabInstance:
       addedObject: {fileID: 6594599302863174263}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1994453858807167521, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
-      insertIndex: 5
-      addedObject: {fileID: 4146652155386378519}
+      insertIndex: 7
+      addedObject: {fileID: 6078144872133176413}
     - targetCorrespondingSourceObject: {fileID: 1994453858807167521, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       insertIndex: 8
-      addedObject: {fileID: 6078144872133176413}
+      addedObject: {fileID: 4146652155386378519}
+    - targetCorrespondingSourceObject: {fileID: 1994453858807167521, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
+      insertIndex: 9
+      addedObject: {fileID: 1070303820948323279}
     - targetCorrespondingSourceObject: {fileID: 1994453858807167521, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       insertIndex: -1
       addedObject: {fileID: -6488384379772069526}
@@ -2300,19 +2331,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1994453858807167521, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
   m_PrefabInstance: {fileID: 8033877529580285278}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4146652155386378519
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8418257102270338943}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d2a59635697f1c4e9912f330fd5501d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Talk
-  chat: {fileID: 156858791292156356}
 --- !u!114 &6078144872133176413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2327,6 +2345,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TraderNotes
   toSell: []
   toBuy: []
+--- !u!114 &4146652155386378519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8418257102270338943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2a59635697f1c4e9912f330fd5501d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talk
+  chat: {fileID: 156858791292156356}
+--- !u!114 &1070303820948323279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8418257102270338943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd58c5451f9d04e4399f96d5a55f9544, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSound
+  audioSource: {fileID: -6488384379772069526}
+  roadSteps: {fileID: 8300000, guid: 2dcf9867cdc36644ba021a48d103def8, type: 3}
+  grassSteps: {fileID: 8300000, guid: 55d05012314849848a578d6f67507e89, type: 3}
+  snowSteps: {fileID: 8300000, guid: 39930c135f656094ba6dd1cd72d9cbde, type: 3}
 --- !u!82 &-6488384379772069526
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2340,7 +2387,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
