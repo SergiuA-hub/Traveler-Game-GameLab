@@ -155,7 +155,7 @@ public class SettlementRuntime
         }
     }
 
-    public void setMaxStock(string resourceName)
+    public void setMaxStock(string resourceName, float maxStockPercentage = 1.0f)
     {
         float maxStock = 0;
         foreach (var res in defaultSettlementData.production)
@@ -176,23 +176,25 @@ public class SettlementRuntime
             }
         }
 
-        foreach(var res in settlementStock)
+        foreach (var res in settlementStock)
         {
             if (res.resource.itemName == resourceName)
             {
-                res.amount = maxStock;
+                res.amount = Mathf.Min(res.amount + maxStock * maxStockPercentage, maxStock);
                 break;
             }
         }
     }
 
-    public void setMinStock(string resourceName)
+    public void setMinStock(string resourceName, float minStockPercentage = 1.0f)
     {
+        float maxStock = 0;
         float minStock = 0;
         foreach (var res in defaultSettlementData.production)
         {
             if (res.resource.itemName == resourceName)
             {
+                maxStock = res.maxStock;
                 minStock = res.minStock;
                 break;
             }
@@ -201,6 +203,7 @@ public class SettlementRuntime
         {
             if (res.resource.itemName == resourceName)
             {
+                maxStock = res.maxStock;
                 minStock = res.minStock;
                 break;
             }
@@ -209,7 +212,7 @@ public class SettlementRuntime
         {
             if (res.resource.itemName == resourceName)
             {
-                res.amount = minStock;
+                res.amount = Mathf.Max(res.amount - maxStock * minStockPercentage, minStock);
                 break;
             }
         }

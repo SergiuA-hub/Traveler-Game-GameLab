@@ -87,7 +87,6 @@ public class SettlementsManager : MonoBehaviour
         {
             if (set.needResource(res))
             {
-                Debug.Log($"Res{res.itemName} is needed in {set.settlementName}");
                 settlmentsWithNeed.Add(set.settlementName);
             }
         }
@@ -371,7 +370,15 @@ public class SettlementsManager : MonoBehaviour
                 player.invetory.tradeOut(currentItemSelected.tradeInventoryItem.resourceSO, currentSettlement.getStockPrice(currentItemSelected.tradeInventoryItem.resourceSO), cityUI.ReturnCurentSliderValue());
                 currentSettlement.increaseStock(currentItemSelected.tradeInventoryItem.resourceSO, cityUI.ReturnCurentSliderValue());
                 GameServices.Instance.contractManager.sellResources(currentItemSelected.tradeInventoryItem.resourceSO, cityUI.ReturnCurentSliderValue(), currentSettlement.defaultSettlementData);
+                
+                if (currentSettlement.defaultSettlementData.settlementNeedsResource(currentItemSelected.tradeInventoryItem.resourceSO))
+                {
+                    currentSettlement.reputation += GlobalSettingsManager.REPUTATION_GAIN_PER_SALE * cityUI.ReturnCurentSliderValue();
+                }
+
                 updateCurrentSettlementPrices();
+
+                
 
                 //Slider
                 cityUI.SliderMaxValue();
@@ -445,6 +452,11 @@ public class SettlementsManager : MonoBehaviour
     public void BuyLicence()
     {
         if(currentLicenceSelected == null)
+        {
+            return;
+        }
+
+        if(currentLicenceSelected.licenseSO.reputationNeed > currentSettlement.reputation)
         {
             return;
         }

@@ -109,7 +109,7 @@ public class HUDScript : MonoBehaviour
         thirstConsumptionText.text = thirstToShow;
 
         float speedValue = player.stats.currentSpeed / (GlobalSettingsManager.HOUR_DURATION / timeManager.getHourDuration());
-        speed.text = $"{speedValue.ToString("F1")}";
+        speed.text = $"{speedValue.ToString("F2")}";
     }
 
     void UpdateTimeDisplay ()
