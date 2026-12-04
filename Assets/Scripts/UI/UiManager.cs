@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UiManager : MonoBehaviour
 {
@@ -6,6 +7,7 @@ public class UiManager : MonoBehaviour
     public GameObject notesDialog;
     public GameObject inventoryButton;
     public GameObject campButton;
+    public Button sleepButton;
     private bool inventoryToggleSwitch;
     public void toggleInventory()
     {

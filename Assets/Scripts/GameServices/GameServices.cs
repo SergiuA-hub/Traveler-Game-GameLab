@@ -1,10 +1,13 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class GameServices : MonoBehaviour
 {
     public static GameServices Instance { get; private set; }
     public bool internalTesting;
+    public bool shadowsEnabled;
+    public Light2D playerLight;
 
     [Header("Managers")]
     public TimeManager timeManager;
@@ -46,5 +49,7 @@ public class GameServices : MonoBehaviour
         }
 
         Instance = this;
+
+        playerLight.shadowsEnabled = shadowsEnabled;
     }
 }

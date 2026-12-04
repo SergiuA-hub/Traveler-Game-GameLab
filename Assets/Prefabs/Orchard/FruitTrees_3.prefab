@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 4277229495469035222}
   - component: {fileID: 4720925116010087875}
   - component: {fileID: 1109888678625075280}
+  - component: {fileID: 1305787155102425557}
   m_Layer: 0
   m_Name: FruitTrees_3
   m_TagString: Untagged
@@ -303,6 +304,83 @@ CapsuleCollider2D:
   m_Offset: {x: 0.018049955, y: 0.7764474}
   m_Size: {x: 1.721694, y: 2.1377995}
   m_Direction: 0
+--- !u!114 &1305787155102425557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4226239101917817510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -0.058173597, y: 0.0067926347, z: 0}
+  - {x: -0.009056902, y: 0.09259069, z: 0}
+  - {x: 0.029434929, y: 0.20353758, z: 0}
+  - {x: 0.031699155, y: 0.5250577, z: 0}
+  - {x: -0.04075578, y: 0.7039315, z: 0}
+  - {x: -0.21510138, y: 0.8035574, z: 0}
+  - {x: -0.3939749, y: 0.84204924, z: 0}
+  - {x: -0.5502064, y: 0.7877078, z: 0}
+  - {x: -0.67177874, y: 0.95586395, z: 0}
+  - {x: -0.54341376, y: 1.2382886, z: 0}
+  - {x: -0.52303576, y: 1.3764064, z: 0}
+  - {x: -0.3781256, y: 1.5416949, z: 0}
+  - {x: -0.26491407, y: 1.6730199, z: 0}
+  - {x: -0.097361684, y: 1.7771742, z: 0}
+  - {x: 0.079247884, y: 1.7205687, z: 0}
+  - {x: 0.1539673, y: 1.5213168, z: 0}
+  - {x: 0.33510533, y: 1.6571703, z: 0}
+  - {x: 0.5071865, y: 1.5869794, z: 0}
+  - {x: 0.6876286, y: 1.3317254, z: 0}
+  - {x: 0.6317191, y: 1.1794188, z: 0}
+  - {x: 0.45510954, y: 1.0820571, z: 0}
+  - {x: 0.2422721, y: 1.1499839, z: 0}
+  - {x: 0.2264225, y: 0.90318334, z: 0}
+  - {x: 0.35548335, y: 0.70846, z: 0}
+  - {x: 0.2060445, y: 0.6314763, z: 0}
+  - {x: 0.1539673, y: 0.49788702, z: 0}
+  - {x: 0.16528843, y: 0.13561082, z: 0}
+  - {x: 0.21214074, y: 0.04528439, z: 0}
+  - {x: 0.09962591, y: 0.004285872, z: 0}
+  m_ShapePathHash: 439022969
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0.007924974, y: 0.8907301, z: 0}
+      m_Extent: {x: 0.6797037, y: 0.8864442, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.06
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.06
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.06
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 7499775422323896828}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &6200469174532567038
 GameObject:
   m_ObjectHideFlags: 0
