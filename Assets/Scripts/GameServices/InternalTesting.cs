@@ -101,6 +101,16 @@ public class InternalTesting : MonoBehaviour
         debugOptions.SetActive(optionsEnabled);
     }
 
+    public void addReputation()
+    {
+        if (!GameServices.Instance.internalTesting)
+            return;
+        foreach(var settlement in GameServices.Instance.settlementManager.settlements)
+        {
+            settlement.reputation += 10;
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {

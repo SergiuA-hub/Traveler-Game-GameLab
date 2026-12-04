@@ -125,11 +125,11 @@ public class SaboteurManager : MonoBehaviour
                 
                     if(orderOperationName == "Increase Stock")
                     {
-                    settlement.operateStock(orderResourceName, 1.5f);
+                    settlement.setMaxStock(orderResourceName, 0.3f);
                     }
                     else if (orderOperationName == "Decrease Stock")
                     {
-                        settlement.operateStock(orderResourceName, 0.5f);
+                        settlement.setMinStock(orderResourceName, 0.3f);
                     }                
                 Debug.Log($"Added {orderResourceName} to {orderSettlementName}");
             }

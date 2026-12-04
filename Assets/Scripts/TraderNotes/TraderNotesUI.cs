@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -107,14 +108,16 @@ public class TraderNotesUI : MonoBehaviour
 
     public void refreshResList()
     {
-        foreach (var res in GameServices.Instance.player.notes.toBuy)
+        foreach (var res in GameServices.Instance.player.notes.toBuy
+            .OrderBy(x => x.good.itemName))
         {
             GameObject go = Instantiate(notePrefab, toBuyList.transform);
             go.name = "res_" + res.good.itemName + "_set_" + res.settlementName;
             go.GetComponent<TraderNotePrefab>().setup(res);
         }
 
-        foreach (var res in GameServices.Instance.player.notes.toSell)
+        foreach (var res in GameServices.Instance.player.notes.toSell
+            .OrderBy(x => x.good.itemName))
         {
             GameObject go = Instantiate(notePrefab, toSellList.transform);
             go.name = "res_" + res.good.itemName + "_set_" + res.settlementName;

@@ -38,7 +38,7 @@ public class ContractManager : MonoBehaviour
         contractButton.gameObject.SetActive(false);
         // Wait until SettlementManager is initialized
 
-        float timeout = Time.realtimeSinceStartup + 5f;
+        float timeout = Time.realtimeSinceStartup + 10f;
 
         yield return new WaitUntil(() =>
             (GameServices.Instance != null &&
@@ -124,7 +124,7 @@ public class ContractManager : MonoBehaviour
 
                 float totalContractTime = GameServices.Instance.settlementManager.getDistance(contract1.fromSettlement, contract1.toSettlement);
                 if (totalContractTime > 0)
-                    contract1.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeeed) * 2;
+                    contract1.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeed) * 2;
 
                 maxPerWeight = Mathf.FloorToInt(GameServices.Instance.player.stats.maxWeight / production[index2].resource.weight);
                 maxPerVolume = Mathf.FloorToInt(GameServices.Instance.player.stats.maxVolume / production[index2].resource.volume);
@@ -139,7 +139,7 @@ public class ContractManager : MonoBehaviour
 
                 totalContractTime = GameServices.Instance.settlementManager.getDistance(contract2.fromSettlement, contract2.toSettlement);
                 if (totalContractTime > 0)
-                    contract2.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeeed) * 2;
+                    contract2.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeed) * 2;
 
                 contracts.Add(contract1);
                 contracts.Add(contract2);
@@ -172,7 +172,7 @@ public class ContractManager : MonoBehaviour
 
                 float totalContractTime = GameServices.Instance.settlementManager.getDistance(contract1.fromSettlement, contract1.toSettlement);
                 if (totalContractTime > 0)
-                    contract1.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeeed) * 2;
+                    contract1.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeed) * 2;
 
                 maxPerWeight = Mathf.FloorToInt(GameServices.Instance.player.stats.maxWeight / consumption[index2].resource.weight);
                 maxPerVolume = Mathf.FloorToInt(GameServices.Instance.player.stats.maxVolume / consumption[index2].resource.volume);
@@ -187,7 +187,7 @@ public class ContractManager : MonoBehaviour
 
                 totalContractTime = GameServices.Instance.settlementManager.getDistance(contract2.fromSettlement, contract2.toSettlement);
                 if (totalContractTime > 0)
-                    contract2.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeeed) * 2;
+                    contract2.contractDuration = (totalContractTime / GameServices.Instance.player.stats.MaxSpeed) * 2;
 
                 contracts.Add(contract1);
                 contracts.Add(contract2);

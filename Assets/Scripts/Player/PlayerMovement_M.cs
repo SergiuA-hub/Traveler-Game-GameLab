@@ -36,7 +36,7 @@ public class PlayerMovement_M : MonoBehaviour
         }
         else if (isMoving)
         {
-            player.stats.baseSpeed = Mathf.MoveTowards(player.stats.baseSpeed, player.stats.MaxSpeeed, player.stats.acceleration * Time.fixedDeltaTime);
+            player.stats.baseSpeed = Mathf.MoveTowards(player.stats.baseSpeed, player.stats.MaxSpeed, player.stats.acceleration * Time.fixedDeltaTime);
         }
         else
         {
@@ -45,7 +45,7 @@ public class PlayerMovement_M : MonoBehaviour
 
         // Apply all modifiers
         float modifierSpeed = player.stats.staminaSpeedModifier * player.stats.consumableSpeedModifier * player.stats.terrainSpeedModifier * player.stats.currentWeightModifier * player.stats.WEATHER_SPEED_MODIFIER;
-
+        
         player.stats.moveSpeed = Mathf.Max(0f, player.stats.baseSpeed * modifierSpeed);
 
         // Actual current speed (zero when stationary)

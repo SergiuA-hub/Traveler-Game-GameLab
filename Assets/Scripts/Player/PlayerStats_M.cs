@@ -9,10 +9,10 @@ public class PlayerStats_M : MonoBehaviour
     public float baseSpeed = 1f;
     public float startSpeed;
     public float acceleration;
-    public float MaxSpeeed;
+    public float MaxSpeed;
     public float exhaustSpeed;
     //maxBaseSpeed used to limit max speed based on time speed
-    private float maxBaseSpeed = 1f;
+    public float maxBaseSpeed = 1f;
     [Header("SpeedModifier")]
     public float staminaSpeedModifier;
     public float terrainSpeedModifier;
@@ -34,18 +34,21 @@ public class PlayerStats_M : MonoBehaviour
     [Header("Drain Modifiers")]
     //stamina
     public float STAMINA_DRAIN_MULTIPLIER;
-    public float WEATHER_STAMINA_DRAIN_MODIFIER;
-    public float BASE_STAMINA_DROP_PER_H;
-    public float BASE_STAMINA_IDLE_DRAIN;
-    public float BASE_THIRST_IDLE_DRAIN;
-    
+    public float WEATHER_STAMINA_DRAIN_MODIFIER = 1f;
+    public float BASE_STAMINA_DROP_PER_H = 1f;
+    public float STAMINA_DRAIN_PER_H = 1f;
+    public float BASE_STAMINA_IDLE_DRAIN = 1f;
+    public float BASE_THIRST_IDLE_DRAIN = 1f;
+    public float SEASON_HUNGER_MODIFIER = 1f;
+    public float SEASON_THIRST_MODIFIER = 1f;
+
     public float HUNGER_PENALTY;
     public float THIRST_PENALTY;
 
     //Thirts
-    public float THIRST_DRAIN_PER_H;    
+    public float THIRST_DRAIN_PER_H = 1f;
     //hunger
-    public float HUNGER_DRAIN_PER_H;
+    public float HUNGER_DRAIN_PER_H = 1f;
 
     [Header("Consumable_CURRENT")]
     public float currentStamina;
@@ -85,9 +88,11 @@ public class PlayerStats_M : MonoBehaviour
 
     public void setMaxSpeed(float timeModifier)
     {
-        MaxSpeeed = maxBaseSpeed * (GlobalSettingsManager.HOUR_DURATION / timeModifier);
+        MaxSpeed = maxBaseSpeed *
+            (GlobalSettingsManager.HOUR_DURATION *
+            WEATHER_SPEED_MODIFIER / timeModifier);
     }
-    
+
     public void setWeatherModifiers(WeatherType weather)
     {
         switch (weather)
@@ -119,6 +124,34 @@ public class PlayerStats_M : MonoBehaviour
             default:
                 WEATHER_SPEED_MODIFIER = 1f;
                 WEATHER_STAMINA_DRAIN_MODIFIER = 1f;
+                break;
+        }
+        setMaxSpeed(GameServices.Instance.timeManager.getHourDuration());
+    }
+
+    public void setSeasonModifiers(Season season)
+    {
+        switch (season)
+        {
+            case Season.Spring:
+                SEASON_HUNGER_MODIFIER = 1f;
+                SEASON_THIRST_MODIFIER = 1f;
+                break;
+            case Season.Summer:
+                SEASON_HUNGER_MODIFIER = 0.9f;
+                SEASON_THIRST_MODIFIER = 1.4f;
+                break;
+            case Season.Fall:
+                SEASON_HUNGER_MODIFIER = 1.1f;
+                SEASON_THIRST_MODIFIER = 0.9f;
+                break;
+            case Season.Winter:
+                SEASON_HUNGER_MODIFIER = 1.3f;
+                SEASON_THIRST_MODIFIER = 0.8f;
+                break;
+            default:
+                SEASON_HUNGER_MODIFIER = 1f;
+                SEASON_THIRST_MODIFIER = 1f;
                 break;
         }
     }
