@@ -405,6 +405,7 @@ public class SoundManager : MonoBehaviour
         {
             introSoundSource = null;
             GameServices.Instance.player.UnRoot();
+
             if(backgroundMusicPlaying)
                 startBackgroundMusic();
         }
@@ -422,9 +423,15 @@ public class SoundManager : MonoBehaviour
 
     public void skipIntro()
     {
-        if(introSoundSource!= null)
-            introSoundSource.Stop();
-        
+        if (introSoundSource == null)
+            return;
+
+        introSoundSource.Stop();
         introSoundSource = null;
+
+        GameServices.Instance.player.UnRoot();
+
+        if (backgroundMusicPlaying)
+            startBackgroundMusic();
     }
 }

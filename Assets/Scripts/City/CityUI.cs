@@ -664,7 +664,8 @@ public void SetCurrentShopItem(CargoSO cargoItem)
         
         if(cargoItem.price > player.invetory.CurrentCoins)//And not owned
         {
-            restItemShop.text = "Need " + (cargoItem.price - player.invetory.CurrentCoins);
+            float needCoin = cargoItem.price - player.invetory.CurrentCoins;
+            restItemShop.text = $"Need {needCoin:F1}" ;
             buyShopButtonText.color = Color.red;
             buyShopButtonText.text = "Not enough coins";
         }

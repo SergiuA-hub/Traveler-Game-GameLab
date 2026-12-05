@@ -11,6 +11,7 @@ public class TraderNotesUI : MonoBehaviour
     public GameObject notePrefab;
     public TMP_InputField searchInputField;
     public TMP_Dropdown settlementsList;
+    public TMP_Text allTimeProfit;
 
     public void Start()
     {
@@ -41,7 +42,7 @@ public class TraderNotesUI : MonoBehaviour
     private void OnEnable()
     {
         refreshResList();
-
+        allTimeProfit.text = $"All time profit: {GameServices.Instance.player.notes.profit:F1} coins";
     }
 
     private void OnDisable()

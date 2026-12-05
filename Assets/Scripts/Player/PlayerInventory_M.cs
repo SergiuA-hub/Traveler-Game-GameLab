@@ -77,6 +77,7 @@ public class PlayerInventory_M : MonoBehaviour
         }
 
         HandleWeightAndVolume();
+        GameServices.Instance.player.notes.profit -= buyPrice * amount;
         Buy(buyPrice * amount);
     }
 
@@ -84,7 +85,7 @@ public class PlayerInventory_M : MonoBehaviour
     public void tradeOut(ResourceSO resource, float sellPrice, int amount)
     {
         Remove(resource,amount);
-        
+        GameServices.Instance.player.notes.profit += sellPrice * amount;
         Sell(sellPrice * amount);
     }
 

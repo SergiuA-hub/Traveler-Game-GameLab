@@ -16,10 +16,10 @@ public class SleepingTent : MonoBehaviour
             }
         }
     }
-    
-    private void OnTriggerExit(Collider other)
+
+    private void OnTriggerExit2D(Collider2D collision)
     {
-        if (other.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
             if (GameServices.Instance.uiManager.sleepButton != null)
             {
@@ -27,6 +27,7 @@ public class SleepingTent : MonoBehaviour
             }
         }
     }
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

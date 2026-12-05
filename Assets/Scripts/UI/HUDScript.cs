@@ -92,7 +92,7 @@ public class HUDScript : MonoBehaviour
         hungerText.text = $"{Mathf.FloorToInt(player.stats.currentHunger)}/{Mathf.FloorToInt(player.stats.maxHunger)}";
         thirstText.text = $"{Mathf.FloorToInt(player.stats.currentThirst)}/{Mathf.FloorToInt(player.stats.maxThirst)}";
 
-        string staminaToShow = player.stats.currentStamina == 0 ? "-" : $"- {player.staminDropPerHour}/h";
+        string staminaToShow = player.stats.currentStamina == 0 ? "-" : $"- {player.staminDropPerHour:F2}/h";
         staminaConsumptionText.text = staminaToShow;
         hpConsumptionText.text = $"";
         
@@ -101,11 +101,11 @@ public class HUDScript : MonoBehaviour
         //    campButton.interactable = true;
         //}else campButton.interactable = false;
 
-        string hungerToShow = player.stats.currentHunger == 0 ? "-" : $"- {player.hungerDropPerHour}/h";
+        string hungerToShow = player.stats.currentHunger == 0 ? "-" : $"- {player.hungerDropPerHour:F2}/h";
         hungerConsumptionText.text = hungerToShow;
 
 
-        string thirstToShow = player.stats.currentThirst == 0 ? "-" : $"- {player.thirstDropPerHour}/h";
+        string thirstToShow = player.stats.currentThirst == 0 ? "-" : $"- {player.thirstDropPerHour:F2}/h";
         thirstConsumptionText.text = thirstToShow;
 
         float speedValue = player.stats.currentSpeed / (GlobalSettingsManager.HOUR_DURATION / timeManager.getHourDuration());

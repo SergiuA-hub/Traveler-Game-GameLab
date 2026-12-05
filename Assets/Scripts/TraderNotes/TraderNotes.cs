@@ -24,10 +24,11 @@ public class TraderNotes : MonoBehaviour
 {
     public List<TradeNote> toSell = new();
     public List<TradeNote> toBuy = new();
-
+    public float profit;
     private void Start()
     {
         GameServices.Instance.timeManager.onDayChanged.AddListener(dailyUpdate);
+        profit = 0;
     }
 
     public void AddBuyNote(ResourceSO res, float price, string settlement, DateTime currentDate)

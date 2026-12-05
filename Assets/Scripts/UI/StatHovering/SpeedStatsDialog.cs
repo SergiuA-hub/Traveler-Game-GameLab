@@ -125,7 +125,7 @@ public class SpeedStatsDialog : MonoBehaviour
 
         sign = weatherP > 0f ? "+" : "";
         weatherStatValue.text = $"{sign}{weatherP:F0}%";
-        weatherStatCondition.text = $"{GameServices.Instance.environmentManager.currentWeather.ToString().ToUpper()}";
+        weatherStatCondition.text = $"{GameServices.Instance.weatherManager.currentWeather.ToString().ToUpper()}";
 
         float speed = GameServices.Instance.player.stats.MaxSpeed * GameServices.Instance.player.stats.terrainSpeedModifier * GameServices.Instance.player.stats.currentWeightModifier * GameServices.Instance.player.stats.WEATHER_SPEED_MODIFIER;
         statTotal = $"<b>Max Speed:</b> {speed:F2}";

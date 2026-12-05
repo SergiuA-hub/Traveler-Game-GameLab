@@ -49,7 +49,7 @@ public class InventoryDisplayUI : MonoBehaviour
         capSlider.maxValue = GameServices.Instance.player.stats.maxVolume;
         capSlider.minValue = 0;
 
-        moneyDisplay.text = GameServices.Instance.player.invetory.CurrentCoins.ToString();
+        moneyDisplay.text = $"{GameServices.Instance.player.invetory.CurrentCoins:F1}";
     }
 
     void Start()
