@@ -1852,7 +1852,7 @@ PrefabInstance:
       objectReference: {fileID: -7827269773814497656, guid: 009ba1e071dc70043b0feafb7922daa8, type: 3}
     - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: CurrentCoins
-      value: 20
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 5873021218158562195, guid: 861874ba1a82c7b42a394e70d11b5cd7, type: 3}
       propertyPath: Inventory.Array.size
@@ -3065,8 +3065,8 @@ MonoBehaviour:
   hungerStatInfo: {fileID: 21300000, guid: 607d0389000b80c4d839f78b3ca78103, type: 3}
   thirstStatInfo: {fileID: 21300000, guid: 22abd7cba1a84284f87935532d515f06, type: 3}
   hpStatInfo: {fileID: 21300000, guid: 0627ad7e0c0ddac4e8c436ad51234e3e, type: 3}
-  checkInterval: 10
-  bubbleCooldown: 30
+  checkInterval: 5
+  bubbleCooldown: 10
   bubbleDuration: 2
 --- !u!82 &-6488384379772069526
 AudioSource:
