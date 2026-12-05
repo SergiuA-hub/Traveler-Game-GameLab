@@ -12,6 +12,13 @@ public class WizardTimeAnnouncement
 
 public class WizardManager : MonoBehaviour
 {
+    [Header("Player Condition Remarks")]
+    [SerializeField] private float remarkCheckInterval = 10f;
+    [SerializeField] private float remarkCooldown = 60f;
+    [SerializeField] private float remarkChance = 0.25f;
+
+    private float nextRemarkCheck = 0f;
+    private AudioClip lastConditionRemark;
     public AudioSource wizardAudioSource;
 
     public Button InteractionButton;
@@ -19,7 +26,10 @@ public class WizardManager : MonoBehaviour
 
     public List<AudioClip> wizardBuffReplica;
     public List<WizardTimeAnnouncement> wizardTimeAnnouncements;
-    public AudioClip wizardExpiredSpell;
+
+    public List<AudioClip> hungerRemarks;
+    public List<AudioClip> thirstyRemarks;
+    public List<AudioClip> hpLoseRemarks;
     private bool pendingReplica;
     private bool pendingSpell;
     private int lastReplicaIndex = -1;
@@ -115,18 +125,83 @@ public class WizardManager : MonoBehaviour
         if (wizardAudioSource.isPlaying)
             return;
 
-        if (pendingReplica)
-        {
-            pendingReplica = false;
-            playRandomReplica();
-        }
-        else if (pendingSpell)
-        {
-            pendingSpell = false;
+        playRandomReplica();
 
-            wizardAudioSource.clip = wizardExpiredSpell;
-            wizardAudioSource.loop = true;
-            wizardAudioSource.Play();
+    }
+    private void playConditionRemark(List<AudioClip> remarks)
+    {
+        remarks.RemoveAll(clip => clip == null);
+
+        if (remarks.Count == 0)
+            return;
+
+        if (remarks.Count > 1)
+            remarks.RemoveAll(clip => clip == lastConditionRemark);
+
+        if (remarks.Count == 0)
+            return;
+
+        int index = UnityEngine.Random.Range(0, remarks.Count);
+
+        AudioClip selectedClip = remarks[index];
+
+        lastConditionRemark = selectedClip;
+
+        wizardAudioSource.loop = false;
+        wizardAudioSource.clip = selectedClip;
+        wizardAudioSource.Play();
+    }
+    private void FixedUpdate()
+    {
+        if (Time.time < nextRemarkCheck)
+            return;
+
+        nextRemarkCheck = Time.time + remarkCheckInterval;
+
+        if (!Application.isFocused)
+            return;
+
+        if (wizardAudioSource.isPlaying)
+            return;
+
+        if (pendingReplica || pendingSpell)
+            return;
+
+        if (WizardInteractionUI.activeInHierarchy)
+            return;
+
+        var stats = GameServices.Instance.player.stats;
+
+        List<AudioClip> availableRemarks = new List<AudioClip>();
+
+        // Hunger
+        if (stats.currentHunger <=
+            GlobalSettingsManager.PLAYER_HUNGER_THRESHOLD)
+        {
+            availableRemarks.AddRange(hungerRemarks);
         }
+
+        // Thirst
+        if (stats.currentThirst <=
+            GlobalSettingsManager.PLAYER_THIRST_THRESHOLD)
+        {
+            availableRemarks.AddRange(thirstyRemarks);
+        }
+
+        // Health
+        if (stats.currentHp < stats.maxHp * 0.9f)
+        {
+            availableRemarks.AddRange(hpLoseRemarks);
+        }
+
+        if (availableRemarks.Count == 0)
+            return;
+
+        if (UnityEngine.Random.value >= remarkChance)
+            return;
+
+        playConditionRemark(availableRemarks);
+
+        nextRemarkCheck = Time.time + remarkCooldown;
     }
 }

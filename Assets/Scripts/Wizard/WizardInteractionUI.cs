@@ -70,6 +70,8 @@ public class WizardInteractionUI : MonoBehaviour
         }
 
         GameServices.Instance.timeManager.timerCurrent += buyTimeValue * 60;
+        GameServices.Instance.player.invetory.CurrentCoins -= currentCost;
+        GameServices.Instance.wizardManager.stopWizardSound();
         initialize();
     }
 

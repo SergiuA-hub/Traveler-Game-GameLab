@@ -70,14 +70,11 @@ public class HUDScript : MonoBehaviour
         timeProgress.fillAmount = 1;
     }
 
-   
-
     void Update()
     {
         UpdateStats();
         UpdateTimeDisplay();
-        EnablePlayerHUD();
-        
+        EnablePlayerHUD();        
     }
 
     void UpdateStats()
