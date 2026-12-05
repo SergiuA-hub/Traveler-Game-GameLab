@@ -52,4 +52,10 @@ public class GameServices : MonoBehaviour
 
         playerLight.shadowsEnabled = shadowsEnabled;
     }
+
+    private void Start()
+    {
+        if(!internalTesting)
+            timeManager.pause();
+    }
 }
