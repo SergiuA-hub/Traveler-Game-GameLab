@@ -1,6 +1,8 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 
@@ -17,7 +19,13 @@ public class PlayerVisual_M : MonoBehaviour
     int currentState; // 0: idle, 1: moving
 
     public GameObject Lamp;
-
+    [Header("DangerLight")]
+    [SerializeField] private Light2D DangerLight;
+    [SerializeField] private float maxLightIntensity;
+    [SerializeField] private float minLightIntensity;
+    [SerializeField] private float pulseSpeed;
+    [SerializeField] private float pulseOffset;
+    
     private void Start()
     {
       //  player = GetComponent<Player_M>();
@@ -54,11 +62,47 @@ public class PlayerVisual_M : MonoBehaviour
             anim.SetTrigger("IsIdle");
             currentState = 0;
         }
+
+       
     }
 
     void StartVignette()
     {
 
+    }
+
+    public void DangerLightHandler(float distance)
+    {
+        
+
+        //Change the pulse speed based on distance from enemy
+        if (distance <= 10)
+        {
+            pulseSpeed = 3f;
+            Pulse();
+        }
+        else if (distance <= 15)
+        {
+            pulseSpeed = 2f;
+            Pulse();
+        }
+        else if (distance <= 18)
+        {
+            pulseSpeed = 1f;
+            Pulse();
+        }
+        else
+        {
+            DangerLight.gameObject.SetActive(false);
+        }
+        
+    }
+
+    private void Pulse()
+    {
+        DangerLight.gameObject.SetActive(true);
+        float t = (Mathf.Sin((Time.time + pulseOffset) * pulseSpeed * Mathf.PI * 2f) + 1f) * 0.5f;
+        DangerLight.intensity = Mathf.Lerp(minLightIntensity, maxLightIntensity, t);
     }
 
 }

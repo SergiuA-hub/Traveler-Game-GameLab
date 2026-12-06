@@ -5,8 +5,10 @@ public class WildNpcMinigame : MonoBehaviour
 {
     //zoom in camera 
     [Header("Camera")]
+    [SerializeField] private float firstZoom = 3f;
     [SerializeField] private float targetZoom =2f;
     [SerializeField] private float zoomSpeed = 3f;
+    [SerializeField] private float initialZoom =4;
     
 
     [Header("Components")]
@@ -15,6 +17,7 @@ public class WildNpcMinigame : MonoBehaviour
     public void StartMinigame()
     {
         //Zoom in 
+        GameServices.Instance.main_camera.orthographicSize = firstZoom;
 
         GameServices.Instance.main_camera.orthographicSize = 
         Mathf.Lerp(GameServices.Instance.main_camera.orthographicSize,targetZoom,zoomSpeed * Time.deltaTime);
@@ -31,7 +34,7 @@ public class WildNpcMinigame : MonoBehaviour
     }
     public void StopMinigame()
     {
-
+        GameServices.Instance.main_camera.orthographicSize = initialZoom;
         //Set UI
         minigameUI.SetActive(false);
         Time.timeScale = 1f;

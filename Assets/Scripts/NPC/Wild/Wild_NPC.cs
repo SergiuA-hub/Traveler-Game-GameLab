@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 enum Wild_NPC_State
@@ -56,6 +55,7 @@ public class Wild_NPC : MonoBehaviour
     [SerializeField] private ParticleSystem chargeVFX;
     [SerializeField] private ParticleSystem attackVFX;
     
+    
     //More for animations
     [SerializeField] private SpriteRenderer npcRenderer;
 
@@ -69,19 +69,23 @@ public class Wild_NPC : MonoBehaviour
     {
         currentState = Wild_NPC_State.Idle;
        
+       
     }
     private void Update()
     {
         GameServices.Instance.gameInput.OnRightPressed += GameInput_OnRightPressed;
         GameServices.Instance.gameInput.OnLeftPressed += GameInput_OnLeftPressed;
+        
         HandleStates(currentState);
+
+        
         
     }
 
     private void GameInput_OnRightPressed(object sender, System.EventArgs e)
     {
         Player_M player = GameServices.Instance.player;
-        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + Vector3.right,3 * Time.deltaTime);
+        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + (Vector3.right/2 ), Time.deltaTime);
 
         GameServices.Instance.wildNpcMinigame.StopMinigame();
         ChangeState(Wild_NPC_State.Stun);
@@ -91,7 +95,7 @@ public class Wild_NPC : MonoBehaviour
     {
 
         Player_M player = GameServices.Instance.player;
-        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + Vector3.left, 3 * Time.deltaTime);
+        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + (Vector3.left / 2), 3 * Time.deltaTime);
 
         GameServices.Instance.wildNpcMinigame.StopMinigame();
         ChangeState(Wild_NPC_State.Stun);
@@ -150,6 +154,9 @@ public class Wild_NPC : MonoBehaviour
         {
             ChangeState(Wild_NPC_State.GetAwayFromPlayer);
         }
+
+        //activate player Visual 
+        GameServices.Instance.player.visual.DangerLightHandler(DistanceFromPlayer());
 
     }
     private void Idle()
@@ -369,6 +376,7 @@ public class Wild_NPC : MonoBehaviour
         return target;
     }
     
+    //Minigame 
 
     //Pentru special attack
     private IEnumerator Wait()
