@@ -16,8 +16,6 @@ public class Npc : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     [HideInInspector] public int currentWaypointIndex;
     public GameObject visuals;
     public Animator animator;
-    private NpcManager npcManager;
-    private TimeManager timeManager;
     private INpcInteraction interaction;
 
     public GameObject tourch;
@@ -34,18 +32,16 @@ public class Npc : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         interaction = GetComponent<INpcInteraction>();
         interested = true;
     }
-    public void setNpcManager(NpcManager npcM, TimeManager tm)
+    public void setNpcManager()
     {
-        npcManager = npcM;
-        timeManager = tm;
 
-        if(timeManager.currentTime.Hour > 7 && timeManager.currentTime.Hour < 20)
+        if(GameServices.Instance.timeManager.currentTime.Hour > 7 && GameServices.Instance.timeManager.currentTime.Hour < 20)
         {
-            turnOffLight(timeManager.currentTime);
+            turnOffLight(GameServices.Instance.timeManager.currentTime);
         }
 
-        timeManager.onEvening.AddListener(turnOnLight);
-        timeManager.onMorning.AddListener(turnOffLight);
+        GameServices.Instance.timeManager.onEvening.AddListener(turnOnLight);
+        GameServices.Instance.timeManager.onMorning.AddListener(turnOffLight);
     }
 
     private void OnEnable()
@@ -61,11 +57,11 @@ public class Npc : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private void OnDestroy()
     {
-        if (timeManager == null)
+        if (GameServices.Instance.timeManager == null)
             return;
 
-        timeManager.onEvening.RemoveListener(turnOnLight);
-        timeManager.onMonthChanged.RemoveListener(turnOffLight);
+        GameServices.Instance.timeManager.onEvening.RemoveListener(turnOnLight);
+        GameServices.Instance.timeManager.onMonthChanged.RemoveListener(turnOffLight);
     }
     public void turnOnLight(DateTime t)
     {
@@ -89,23 +85,24 @@ public class Npc : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (npcManager == null)
+        if (GameServices.Instance.npcManager == null)
             return;
 
         if (other.name.Contains("Player"))
         {
-            npcManager.playerInRange(this);
+            Debug.Log("Player entered NPC range");
+            GameServices.Instance.npcManager.playerInRange(this);
         }
         
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (npcManager == null)
+        if (GameServices.Instance.npcManager == null)
             return;
         if (other.name.Contains("Player"))
         {
-            npcManager.playerOutOfRange(this);
+            GameServices.Instance.npcManager.playerOutOfRange(this);
             UnRoot();
         }
 

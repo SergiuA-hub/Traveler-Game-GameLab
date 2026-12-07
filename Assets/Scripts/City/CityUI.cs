@@ -127,6 +127,7 @@ public class CityUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI LicensePrice;
     [SerializeField] private Transform LicenseUnlockList;
     [SerializeField] private LicenceUnlock unlockItem;
+    [SerializeField] private TextMeshProUGUI ReputationRequirement;
     [SerializeField] private TextMeshProUGUI notEnoughMoneyText;
 
     
@@ -663,7 +664,8 @@ public void SetCurrentShopItem(CargoSO cargoItem)
         
         if(cargoItem.price > player.invetory.CurrentCoins)//And not owned
         {
-            restItemShop.text = "Need " + (cargoItem.price - player.invetory.CurrentCoins);
+            float needCoin = cargoItem.price - player.invetory.CurrentCoins;
+            restItemShop.text = $"Need {needCoin:F1}" ;
             buyShopButtonText.color = Color.red;
             buyShopButtonText.text = "Not enough coins";
         }
@@ -785,6 +787,8 @@ public void SetCurrentShopItem(CargoSO cargoItem)
         LicenseIcon.sprite = licenceItemDisplay.icon.sprite;
         LicenseName.text = licenceItemDisplay.licencename.text;
         LicensePrice.text = licenceItemDisplay.price.text;
+        ReputationRequirement.text = $"Reputation: {licenceItemDisplay.licenseSO.reputationNeed:F0}";
+
         NotEnoughMoneyDisplay(LicenseManager.instance.CanBuy(settlementsManager.currentLicenceSelected.licenseSO, playerInventory.CurrentCoins));
 
         foreach(Transform child in LicenseUnlockList)

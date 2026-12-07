@@ -63,8 +63,8 @@ MonoBehaviour:
   m_NormalMapQuality: 2
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
-  m_ShadowIntensity: 0.75
-  m_ShadowSoftness: 0.3
+  m_ShadowIntensity: 0.4
+  m_ShadowSoftness: 0.5
   m_ShadowSoftnessFalloffIntensity: 0.5
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
@@ -726,6 +726,7 @@ MonoBehaviour:
   pathOffset: {x: 0, y: 0.5, z: 0}
   speed: 1
   forward: 1
+  isStatic: 0
   currentRoad:
     roadName: 
     physicalPath: {fileID: 0}
@@ -778,7 +779,7 @@ MonoBehaviour:
   - Fortune favors the well-informed, traveler. What interests you?
   - These lands are full of surprises. Best to know what's ahead!
   - A little knowledge can save you a lot of trouble on the road...
-  weatherBasePrice: 1
+  weatherBasePrice: 0
   springWeatherPrice: 0
   summerWeahterPrice: 0
   fallWeatherPrice: 0
@@ -844,7 +845,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -856,7 +863,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -869,7 +882,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -881,7 +900,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -894,7 +919,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -906,7 +937,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -919,7 +956,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0
@@ -931,7 +974,13 @@ MonoBehaviour:
       defaultSettlementData: {fileID: 0}
       settlementStock: []
       settlementShopItems: []
+      availableCargoItems: []
+      settlmentUpgradeItems: []
+      availableUpgrades: []
+      settlmentLicenses: []
       settlementGo: {fileID: 0}
+      contractsPanel: {fileID: 0}
+      reputation: 0
     tradeGood:
       resource: {fileID: 0}
       amount: 0

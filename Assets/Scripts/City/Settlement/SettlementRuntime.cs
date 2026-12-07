@@ -142,6 +142,81 @@ public class SettlementRuntime
         return 0;
     }
 
+    public void operateStock(string resourceName, float percentage)
+    {
+        foreach (var res in settlementStock)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                res.amount *= percentage;
+                break;
+            }
+        }
+    }
+
+    public void setMaxStock(string resourceName, float maxStockPercentage = 1.0f)
+    {
+        float maxStock = 0;
+        foreach (var res in defaultSettlementData.production)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                maxStock = res.maxStock;
+                break;
+            }
+        }
+
+        foreach (var res in defaultSettlementData.consumption)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                maxStock = res.maxStock;
+                break;
+            }
+        }
+
+        foreach (var res in settlementStock)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                res.amount = Mathf.Min(res.amount + maxStock * maxStockPercentage, maxStock);
+                break;
+            }
+        }
+    }
+
+    public void setMinStock(string resourceName, float minStockPercentage = 1.0f)
+    {
+        float maxStock = 0;
+        float minStock = 0;
+        foreach (var res in defaultSettlementData.production)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                maxStock = res.maxStock;
+                minStock = res.minStock;
+                break;
+            }
+        }
+        foreach (var res in defaultSettlementData.consumption)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                maxStock = res.maxStock;
+                minStock = res.minStock;
+                break;
+            }
+        }
+        foreach (var res in settlementStock)
+        {
+            if (res.resource.itemName == resourceName)
+            {
+                res.amount = Mathf.Max(res.amount - maxStock * minStockPercentage, minStock);
+                break;
+            }
+        }
+    }
+
     public void increaseStock(ResourceSO res, int amount)
     {
         foreach (var r in settlementStock)
@@ -173,5 +248,15 @@ public class SettlementRuntime
                 return false;
         }
         return true;
+    }
+
+    public bool needResource(ResourceSO res)
+    {
+        foreach(var good in defaultSettlementData.consumption)
+        {
+            if (good.resource.itemName == res.itemName)
+                return true;
+        }
+        return false;
     }
 }

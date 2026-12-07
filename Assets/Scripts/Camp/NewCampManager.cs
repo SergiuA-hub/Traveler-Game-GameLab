@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -368,6 +367,7 @@ public class NewCampManager : MonoBehaviour
         if(campElement == CampItem.Backpack)
         {
             Debug.Log("Backpack selected");
+            GameServices.Instance.uiManager.toggleInventory();
         }
 
         if(campElement == CampItem.Cart)
@@ -463,12 +463,11 @@ public class NewCampManager : MonoBehaviour
 
     public int getRestHoursUntillFull()
     {
-        int currentStamina = Mathf.FloorToInt(player.stats.currentStamina);
-        int maxStamina = Mathf.FloorToInt(player.stats.maxStamina);
+        float missingStamina = player.stats.maxStamina - player.stats.currentStamina;
+        float staminaPerHour = player.stats.maxStamina / 8f;
 
-        //one stamina per hour => hours == stamina restoure
-        return 8;
-        //return maxStamina - currentStamina;
+        return Mathf.Clamp(
+            Mathf.CeilToInt(missingStamina / staminaPerHour), 0, 8);
     }
 
     public void doResting(int staminaIncrease)
@@ -916,6 +915,22 @@ public class NewCampManager : MonoBehaviour
             }
         }
         return totalHP;
+    }
+
+    public void tentSleep()
+    {
+
+        if (player.stats.currentStamina >= player.stats.maxStamina)
+        {
+            Debug.Log("Player is already at full stamina. No need to rest.");
+            return;
+        }
+        GameServices.Instance.uiManager.sleepButton.gameObject.SetActive(false);
+        GameServices.Instance.player.stats.currentHunger = GameServices.Instance.player.stats.maxHunger;
+        GameServices.Instance.player.stats.currentThirst = GameServices.Instance.player.stats.maxThirst;
+
+        doResting(8);
+
     }
 
     public void allowCamp(bool sw)

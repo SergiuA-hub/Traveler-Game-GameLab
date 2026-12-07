@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -10,6 +11,7 @@ public class TraderNotesUI : MonoBehaviour
     public GameObject notePrefab;
     public TMP_InputField searchInputField;
     public TMP_Dropdown settlementsList;
+    public TMP_Text allTimeProfit;
 
     public void Start()
     {
@@ -40,7 +42,7 @@ public class TraderNotesUI : MonoBehaviour
     private void OnEnable()
     {
         refreshResList();
-
+        allTimeProfit.text = $"All time profit: {GameServices.Instance.player.notes.profit:F1} coins";
     }
 
     private void OnDisable()
@@ -99,18 +101,24 @@ public class TraderNotesUI : MonoBehaviour
         filterResoruces();
     }
 
-
+    public void applyResourceFilter(string fitlerText)
+    {
+        searchInputField.text = fitlerText.Trim();
+        filterResoruces();
+    }
 
     public void refreshResList()
     {
-        foreach (var res in GameServices.Instance.player.notes.toBuy)
+        foreach (var res in GameServices.Instance.player.notes.toBuy
+            .OrderBy(x => x.good.itemName))
         {
             GameObject go = Instantiate(notePrefab, toBuyList.transform);
             go.name = "res_" + res.good.itemName + "_set_" + res.settlementName;
             go.GetComponent<TraderNotePrefab>().setup(res);
         }
 
-        foreach (var res in GameServices.Instance.player.notes.toSell)
+        foreach (var res in GameServices.Instance.player.notes.toSell
+            .OrderBy(x => x.good.itemName))
         {
             GameObject go = Instantiate(notePrefab, toSellList.transform);
             go.name = "res_" + res.good.itemName + "_set_" + res.settlementName;

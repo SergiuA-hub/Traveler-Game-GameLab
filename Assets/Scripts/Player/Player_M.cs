@@ -1,4 +1,5 @@
 using System.Net.Mail;
+using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
@@ -15,8 +16,10 @@ public class Player_M : MonoBehaviour
     public PlayerMovement_M move;
     public PlayerInventory_M invetory;
     public PlayerAttachments_M attachments;
+    public Talk talk;
     public TraderNotes notes;
     public PlayerVisual_M visual;
+    public PlayerSound sound;
     public Rigidbody2D rb;
     public GameInput gameInput;
     public TimeManager timeManager;
@@ -40,6 +43,9 @@ public class Player_M : MonoBehaviour
         notes = GetComponent<TraderNotes>();
         
 
+        //visual = GetComponent<PlayerVisual_M>();
+        talk = GetComponent<Talk>();
+        sound = GetComponent<PlayerSound>();
         //OtherComponents
         rb = GetComponent<Rigidbody2D>();
 
@@ -51,7 +57,6 @@ public class Player_M : MonoBehaviour
 
     }
 
-    
 
     public void calculateInventorySize()
     {
@@ -74,29 +79,29 @@ public class Player_M : MonoBehaviour
 
         if (move.IsMoving() && !rooted)
         {
-            stats.currentStamina -= (stats.BASE_STAMINA_DROP_PER_H * stats.currentStaminaDrainMultiplier / timeManager.getHourDuration()) * Time.deltaTime;            
-            stats.currentThirst -= (stats.THIRST_DRAIN_PER_H / timeManager.getHourDuration()) * Time.deltaTime;
+            stats.currentStamina -= (stats.BASE_STAMINA_DROP_PER_H * stats.currentStaminaDrainMultiplier * stats.WEATHER_STAMINA_DRAIN_MODIFIER / timeManager.getHourDuration()) * Time.deltaTime;            
+            stats.currentThirst -= (stats.THIRST_DRAIN_PER_H * stats.SEASON_THIRST_MODIFIER / timeManager.getHourDuration()) * Time.deltaTime;
             
-            staminDropPerHour = stats.BASE_STAMINA_DROP_PER_H * stats.currentStaminaDrainMultiplier;
-            thirstDropPerHour = stats.THIRST_DRAIN_PER_H;
+            staminDropPerHour = stats.BASE_STAMINA_DROP_PER_H * stats.currentStaminaDrainMultiplier * stats.WEATHER_STAMINA_DRAIN_MODIFIER;
+            thirstDropPerHour = stats.THIRST_DRAIN_PER_H * stats.SEASON_THIRST_MODIFIER;
         }
         else
         {
-            stats.currentStamina -= (stats.BASE_STAMINA_IDLE_DRAIN * stats.currentStaminaDrainMultiplier / timeManager.getHourDuration()) * Time.deltaTime;
-            stats.currentThirst -= (stats.BASE_THIRST_IDLE_DRAIN / timeManager.getHourDuration()) * Time.deltaTime;
+            stats.currentStamina -= (stats.BASE_STAMINA_IDLE_DRAIN * stats.currentStaminaDrainMultiplier * stats.WEATHER_STAMINA_DRAIN_MODIFIER / timeManager.getHourDuration()) * Time.deltaTime;
+            stats.currentThirst -= (stats.BASE_THIRST_IDLE_DRAIN * stats.SEASON_THIRST_MODIFIER / timeManager.getHourDuration()) * Time.deltaTime;
 
             staminDropPerHour = stats.BASE_STAMINA_IDLE_DRAIN * stats.currentStaminaDrainMultiplier;
-            thirstDropPerHour = stats.BASE_THIRST_IDLE_DRAIN;
+            thirstDropPerHour = stats.BASE_THIRST_IDLE_DRAIN * stats.SEASON_THIRST_MODIFIER;
         }
 
         //not related to movement, but still needs to be updated
-        stats.currentHunger -= (stats.HUNGER_DRAIN_PER_H / timeManager.getHourDuration()) * Time.deltaTime;
-        hungerDropPerHour = stats.HUNGER_DRAIN_PER_H;
+        stats.currentHunger -= (stats.HUNGER_DRAIN_PER_H * stats.SEASON_HUNGER_MODIFIER / timeManager.getHourDuration()) * Time.deltaTime;
+        hungerDropPerHour = stats.HUNGER_DRAIN_PER_H * stats.SEASON_HUNGER_MODIFIER;
 
         //update stamina drain multiplier based on hunger and thirst thresholds
         if (stats.currentThirst < GlobalSettingsManager.PLAYER_THIRST_THRESHOLD || stats.currentHunger < GlobalSettingsManager.PLAYER_HUNGER_THRESHOLD)
         {
-            float thirsP = stats.currentThirst<GlobalSettingsManager.PLAYER_THIRST_THRESHOLD ? stats.THIRST_PENALTY : 0f;
+            float thirsP = stats.currentThirst < GlobalSettingsManager.PLAYER_THIRST_THRESHOLD ? stats.THIRST_PENALTY : 0f;
             float hungerP = stats.currentHunger < GlobalSettingsManager.PLAYER_HUNGER_THRESHOLD ? stats.HUNGER_PENALTY : 0f;
 
             stats.currentStaminaDrainMultiplier = stats.STAMINA_DRAIN_MULTIPLIER + thirsP + hungerP;
@@ -105,6 +110,18 @@ public class Player_M : MonoBehaviour
         stats.currentStamina = Mathf.Max(0, stats.currentStamina);
         stats.currentHunger = Mathf.Max(0, stats.currentHunger);
         stats.currentThirst = Mathf.Max(0, stats.currentThirst);
+        
+        float hpDrop = 0f;
+        
+        if (stats.currentThirst <= 0)
+        {
+            hpDrop += GlobalSettingsManager.PLAYER_HUNGER_THIRST_DAMAGE_PENALTY;
+        }
+        if (stats.currentHunger <= 0)
+        {
+            hpDrop += GlobalSettingsManager.PLAYER_HUNGER_THIRST_DAMAGE_PENALTY;
+        }
+        TakeDamage(hpDrop * Time.deltaTime);
     }
 
     public void LateUpdate()
@@ -160,7 +177,6 @@ public class Player_M : MonoBehaviour
     public void Root()
     {
         rooted = true;
-        Debug.Log("ROOTED");
     }
 
     public bool isRooted()
@@ -171,6 +187,5 @@ public class Player_M : MonoBehaviour
     public void UnRoot()
     {
         rooted = false;
-        Debug.Log("UN-ROOTED");
     }
 }

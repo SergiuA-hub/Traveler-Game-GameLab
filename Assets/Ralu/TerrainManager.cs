@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class TerrainManager : MonoBehaviour
 {
-    public Player_M player;
-
     public float RoadSpeedModifier = 1;
     public float GrassSpeedModifier = 0.5f; 
 
@@ -23,7 +21,8 @@ public class TerrainManager : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            player.stats.terrainSpeedModifier = RoadSpeedModifier;
+            GameServices.Instance.player.stats.terrainSpeedModifier = RoadSpeedModifier;
+            GameServices.Instance.player.stats.offRoad = false;
             //player.gameObject.GetComponent<PlayerStats_M>().terrainSpeedModifier = RoadSpeedModifier;
         }
     }
@@ -31,7 +30,8 @@ public class TerrainManager : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
-            player.stats.terrainSpeedModifier = GrassSpeedModifier;
+            GameServices.Instance.player.stats.terrainSpeedModifier = GrassSpeedModifier;
+            GameServices.Instance.player.stats.offRoad = true;
             //player.gameObject.GetComponent<PlayerStats_M>().terrainSpeedModifier = GrassSpeedModifier;
         }
     }

@@ -1,10 +1,13 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class GameServices : MonoBehaviour
 {
     public static GameServices Instance { get; private set; }
     public bool internalTesting;
+    public bool shadowsEnabled;
+    public Light2D playerLight;
 
     [Header("Managers")]
     public TimeManager timeManager;
@@ -20,14 +23,19 @@ public class GameServices : MonoBehaviour
     public WildNpcMinigame wildNpcMinigame;
     public GameInput gameInput;
 
+    public OrchardManager orchadManager;
     public SoundManager soundManager;
     public WeatherVisualManager weatherVisual;
+    public SaboteurManager saboteurManager;
+
+    public UiManager uiManager;
 
     [Header("UI")]
     public HUDScript HUD;
     public TraderNpcUI traderNpcUI;
     public BarterNpcUI barterNpcUI;
     public InformerNpcUI informerNpcUI;
+    public BuyerNpcUI buyerNpcUI;
     public CityUI cityUI;
 
     [Header("Player")]
@@ -45,5 +53,13 @@ public class GameServices : MonoBehaviour
         }
 
         Instance = this;
+
+        playerLight.shadowsEnabled = shadowsEnabled;
+    }
+
+    private void Start()
+    {
+        if(!internalTesting)
+            timeManager.pause();
     }
 }

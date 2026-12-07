@@ -76,16 +76,20 @@ public class InformerNpc : MonoBehaviour, INpcInteraction
         else witnerWheaterPrice = weatherBasePrice * 1.2f;
 
         FindBestDeals(Season.Spring, out springHighResource, out springLowResource);
-        springTradePrice = springHighResource.tradeGood.resource.baseValue;
+        //springTradePrice = springHighResource.tradeGood.resource.baseValue;
+        springTradePrice = 0f;
 
         FindBestDeals(Season.Summer, out summerHighResource, out summerLowResource);
-        summerTradePrice = summerHighResource.tradeGood.resource.baseValue;
+        //summerTradePrice = summerHighResource.tradeGood.resource.baseValue;
+        summerTradePrice = 0f;
 
         FindBestDeals(Season.Fall, out fallHighResource, out fallLowResource);
-        fallTradePrice = fallHighResource.tradeGood.resource.baseValue;
+        //fallTradePrice = fallHighResource.tradeGood.resource.baseValue;
+        fallTradePrice = 0f;
 
         FindBestDeals(Season.Winter, out winterHighResource, out winterLowResource);
-        winterTradePrice = winterHighResource.tradeGood.resource.baseValue;
+        //winterTradePrice = winterHighResource.tradeGood.resource.baseValue;
+        winterTradePrice = 0f;
     }
 
     private void FindBestDeals(Season region,out InformerTradeDeal highest,out InformerTradeDeal lowest)

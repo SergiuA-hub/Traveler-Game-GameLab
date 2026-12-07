@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7569463807173110071}
   - component: {fileID: 4024953535028559822}
   - component: {fileID: 3803745760520534562}
+  - component: {fileID: 8206291144130149338}
   m_Layer: 0
   m_Name: PinkBush1
   m_TagString: Untagged
@@ -151,3 +152,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &8206291144130149338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3420579621735243298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -0.41465625, y: -0.32555264, z: 0}
+  - {x: -0.30790034, y: -0.013452023, z: 0}
+  - {x: -0.0011331141, y: 0.5079015, z: 0}
+  - {x: 0.13850538, y: 0.27950191, z: 0}
+  - {x: 0.273025, y: 0.14697514, z: 0}
+  - {x: 0.4226278, y: -0.23644048, z: 0}
+  - {x: 0.31886134, y: -0.4160144, z: 0}
+  - {x: -0.025770903, y: -0.5088979, z: 0}
+  m_ShapePathHash: 186657262
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0.0039857924, y: -0.0004981756, z: 0}
+      m_Extent: {x: 0.41864204, y: 0.5083997, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.04
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.04
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.04
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 7569463807173110071}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

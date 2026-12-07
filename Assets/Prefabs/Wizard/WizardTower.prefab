@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2137804055510988455}
   - component: {fileID: 4002102523534606215}
   - component: {fileID: 7372332116225440501}
+  - component: {fileID: 3974173557599356043}
   m_Layer: 0
   m_Name: WizardTower
   m_TagString: Untagged
@@ -164,3 +165,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &3974173557599356043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6703900746120506002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -1.6452087, y: -4.52576, z: 0}
+  - {x: -1.5930724, y: -2.176629, z: 0}
+  - {x: -2.5769215, y: -1.7243567, z: 0}
+  - {x: -2.5157862, y: -1.1723399, z: 0}
+  - {x: -2.0039494, y: -1.2764308, z: 0}
+  - {x: -1.822333, y: -0.088058814, z: 0}
+  - {x: -2.5322886, y: 0.32830504, z: 0}
+  - {x: -1.6407337, y: 0.8921305, z: 0}
+  - {x: -0.8977485, y: 1.8983432, z: 0}
+  - {x: -0.01813835, y: 5.2810087, z: 0}
+  - {x: 0.8358839, y: 1.8896692, z: 0}
+  - {x: 1.43027, y: 1.0395925, z: 0}
+  - {x: 2.5277772, y: 0.46679968, z: 0}
+  - {x: 1.6449319, y: -0.036013346, z: 0}
+  - {x: 1.7770175, y: -1.319802, z: 0}
+  - {x: 2.4704707, y: -1.1593285, z: 0}
+  - {x: 2.5696144, y: -1.7144785, z: 0}
+  - {x: 1.6119883, y: -2.1698763, z: 0}
+  - {x: 1.6189208, y: -4.525404, z: 0}
+  - {x: 0.039221823, y: -5.2896824, z: 0}
+  m_ShapePathHash: -1458158437
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: -0.0036535263, y: -0.004336834, z: 0}
+      m_Extent: {x: 2.573268, y: 5.2853456, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.3
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.3
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.3
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 7532798720912191167}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

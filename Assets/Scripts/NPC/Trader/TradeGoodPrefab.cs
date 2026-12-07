@@ -12,14 +12,27 @@ public class TradeGoodPrefab : MonoBehaviour, IPointerClickHandler
     public TMP_Text price;
 
     public TradeGood tradeGood;
-    private TraderNpcUI callback;
+    private TraderNpcUI callbackA;
+    private BuyerNpcUI callbackB;
     public void setup(TradeGood tg, TraderNpcUI cb)
     {
         tradeGood = tg;
-        callback = cb;
+        callbackA = cb;
 
         goodIcon.sprite = tradeGood.resource.sprite;
         
+        resourceName.text = tradeGood.resource.itemName;
+        amount.text = $"{tradeGood.amount}";
+        price.text = $"{tradeGood.price:F1}";
+    }
+
+    public void setup(TradeGood tg, BuyerNpcUI cb)
+    {
+        tradeGood = tg;
+        callbackB = cb;
+
+        goodIcon.sprite = tradeGood.resource.sprite;
+
         resourceName.text = tradeGood.resource.itemName;
         amount.text = $"{tradeGood.amount}";
         price.text = $"{tradeGood.price:F1}";
@@ -37,7 +50,10 @@ public class TradeGoodPrefab : MonoBehaviour, IPointerClickHandler
 
     public void goodSelected()
     {
-        callback.itemSelected(this);
+        if(callbackA != null)
+            callbackA.itemSelected(this);
+        else if (callbackB != null)
+            callbackB.itemSelected(this);
     }
 
     public void OnPointerClick(PointerEventData eventData)

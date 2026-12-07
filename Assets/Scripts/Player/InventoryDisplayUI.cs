@@ -4,8 +4,8 @@ using UnityEngine.UI;
 
 public class InventoryDisplayUI : MonoBehaviour
 {
-    private Player_M player;
-    private PlayerInventory_M inventory;
+    public TraderNotesUI traderNotesUI;
+
     public GameObject ItemPrefab;
     public GameObject ItemList;
     public Slider weightSlider;
@@ -31,29 +31,25 @@ public class InventoryDisplayUI : MonoBehaviour
     {
         currentSelectedItemPanel.SetActive(false);
 
-        if (player == null)
-            player = GameServices.Instance.player;
-         
-        inventory = player.invetory;
-        inventory.HandleWeightAndVolume();
-        foreach (var item in inventory.Inventory)
+        GameServices.Instance.player.invetory.HandleWeightAndVolume();
+        foreach (var item in GameServices.Instance.player.invetory.Inventory)
         {
             GameObject go = Instantiate(ItemPrefab, ItemList.transform);
             go.GetComponent<DisplayInventoryItem>().Setup(item,this);
-            SetCurrentIventoryItem(item);
+            SetCurrentIventoryItem(item, false);
         }
-        weightTxt.text = inventory.currentWeight.ToString() + "/" + player.stats.maxWeight.ToString();
-        weightSlider.maxValue = player.stats.maxWeight;
-        weightSlider.minValue = 0; 
-        weightSlider.value = inventory.currentWeight;
+        weightTxt.text = GameServices.Instance.player.invetory.currentWeight.ToString() + "/" + GameServices.Instance.player.stats.maxWeight.ToString();
+        weightSlider.maxValue = GameServices.Instance.player.stats.maxWeight;
+        weightSlider.minValue = 0;
+        weightSlider.value = GameServices.Instance.player.invetory.currentWeight;
         
 
-        capTxt.text = inventory.currentVolume.ToString() + "/" + player.stats.maxVolume.ToString();
-        capSlider.value = inventory.currentVolume;
-        capSlider.maxValue = player.stats.maxVolume;
+        capTxt.text = GameServices.Instance.player.invetory.currentVolume.ToString() + "/" + GameServices.Instance.player.stats.maxVolume.ToString();
+        capSlider.value = GameServices.Instance.player.invetory.currentVolume;
+        capSlider.maxValue = GameServices.Instance.player.stats.maxVolume;
         capSlider.minValue = 0;
 
-        moneyDisplay.text = inventory.CurrentCoins.ToString();
+        moneyDisplay.text = $"{GameServices.Instance.player.invetory.CurrentCoins:F1}";
     }
 
     void Start()
@@ -61,8 +57,8 @@ public class InventoryDisplayUI : MonoBehaviour
         if (GameServices.Instance.player == null)
             Debug.LogError("ERROR");
 
-        player = GameServices.Instance.player;
-        inventory = player.invetory;
+        GameServices.Instance.player = GameServices.Instance.player;
+        GameServices.Instance.player.invetory = GameServices.Instance.player.invetory;
     }
     
     
@@ -73,7 +69,7 @@ public class InventoryDisplayUI : MonoBehaviour
             Destroy(go.gameObject);
         }
     }
-    public void SetCurrentIventoryItem(InventoryItem inventoryItem)
+    public void SetCurrentIventoryItem(InventoryItem inventoryItem, bool updateNotes = true)
     {
         currentItemIcon.sprite =inventoryItem.resourceSO.sprite;
         currentItemName.text = inventoryItem.resourceSO.itemName;
@@ -84,6 +80,11 @@ public class InventoryDisplayUI : MonoBehaviour
         currrntItemAveragePrice.text = inventoryItem.averageValue.ToString();
         currentInventoryItem = inventoryItem;
         currentSelectedItemPanel.SetActive(true);
+
+        if(updateNotes)
+        {
+            traderNotesUI.applyResourceFilter(inventoryItem.resourceSO.itemName);
+        }
     }
     
 

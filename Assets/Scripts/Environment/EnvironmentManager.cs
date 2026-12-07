@@ -67,12 +67,16 @@ public class EnvironmentManager : MonoBehaviour
     public void setSeason(Season season)
     {
         currentSeason = season;
+        GameServices.Instance.player.stats.setSeasonModifiers(season);
+
         calculateConditions();
     }
 
     public void setWeather(WeatherType weather)
     {
         currentWeather = weather;
+        GameServices.Instance.player.stats.setWeatherModifiers(weather);
+
         calculateConditions();
     }
 

@@ -48,7 +48,7 @@ public class CityUIManager : MonoBehaviour
             tradeButton.gameObject.SetActive(true);
             settlementManager.playerAtSettlementGate(gameObject);
            
-            gameInput.OnInteract += GameInput_OnInteract;
+            //gameInput.OnInteract += GameInput_OnInteract;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
@@ -61,7 +61,7 @@ public class CityUIManager : MonoBehaviour
             tradeButton.gameObject.SetActive(false) ;
             settlementManager.playerLeftSettlement();
             
-            gameInput.OnInteract -= GameInput_OnInteract;
+            //gameInput.OnInteract -= GameInput_OnInteract;
         }
     }
     

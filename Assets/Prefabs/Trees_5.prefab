@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8886981290193454162}
   - component: {fileID: 2086908350894681485}
   - component: {fileID: 5288376728524107639}
+  - component: {fileID: 8196442869146491103}
   m_Layer: 0
   m_Name: Trees_5
   m_TagString: Untagged
@@ -151,3 +152,84 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
+--- !u!114 &8196442869146491103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3853137569363074038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000021605cbb53df4cf23b8fe470
+  m_ShapePath:
+  - {x: -0.1077615, y: -0.97000057, z: 0}
+  - {x: -0.050650775, y: -0.516114, z: 0}
+  - {x: -0.33883616, y: -0.5615249, z: 0}
+  - {x: -0.5903434, y: -0.35542867, z: 0}
+  - {x: -0.65968025, y: -0.24736452, z: 0}
+  - {x: -0.48904178, y: -0.16505176, z: 0}
+  - {x: -0.4314047, y: -0.05851037, z: 0}
+  - {x: -0.24452095, y: 0.016592493, z: 0}
+  - {x: -0.3842471, y: 0.04279117, z: 0}
+  - {x: -0.22006865, y: 0.1283735, z: 0}
+  - {x: -0.33359644, y: 0.1755311, z: 0}
+  - {x: -0.15195209, y: 0.2733395, z: 0}
+  - {x: -0.3056512, y: 0.31525737, z: 0}
+  - {x: -0.22530837, y: 0.43053153, z: 0}
+  - {x: 0.032659054, y: 0.96301425, z: 0}
+  - {x: 0.22705516, y: 0.44799733, z: 0}
+  - {x: 0.11876732, y: 0.44450417, z: 0}
+  - {x: 0.32661015, y: 0.31001765, z: 0}
+  - {x: 0.2480141, y: 0.26809978, z: 0}
+  - {x: 0.27595937, y: 0.22792847, z: 0}
+  - {x: 0.23404148, y: 0.18775716, z: 0}
+  - {x: 0.32661015, y: 0.16330507, z: 0}
+  - {x: 0.21133596, y: 0.107414566, z: 0}
+  - {x: 0.35630217, y: 0.07073642, z: 0}
+  - {x: 0.40171298, y: -0.0061130244, z: 0}
+  - {x: 0.3108909, y: -0.0969352, z: 0}
+  - {x: 0.5554121, y: -0.19125043, z: 0}
+  - {x: 0.66142696, y: -0.2975679, z: 0}
+  - {x: 0.62003523, y: -0.41655904, z: 0}
+  - {x: 0.34058297, y: -0.5283399, z: 0}
+  - {x: 0.08558233, y: -0.49515504, z: 0}
+  - {x: 0.0803426, y: -0.6348812, z: 0}
+  - {x: 0.1764044, y: -0.92655975, z: 0}
+  m_ShapePathHash: -1494015645
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 0}
+  m_ShadowShape2DProvider:
+    rid: -2
+  m_ShadowCastingSource: 1
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0.00087332726, y: -0.0034931302, z: 0}
+      m_Extent: {x: 0.6605536, y: 0.96650743, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.06
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.06
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.06
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 1
+  m_PreviousShadowShape2DSource: {fileID: 8886981290193454162}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

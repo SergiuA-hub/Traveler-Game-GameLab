@@ -5,11 +5,12 @@ using UnityEngine;
 public class PlayerMovement_M : MonoBehaviour
 {
     private Player_M player;
+    public Transform chatBubbleCanvas;
     public bool typing = false;
+    private bool isMoving;
     private void Start()
     {
         player = GetComponent<Player_M>();
-        
     }
     private void Update()
     {
@@ -26,7 +27,7 @@ public class PlayerMovement_M : MonoBehaviour
         if (player.isRooted() || typing)
             moveInput = Vector2.zero;
 
-        bool isMoving = moveInput.sqrMagnitude > 0.001f;
+        isMoving = moveInput.sqrMagnitude > 0.001f;
 
         // Base speed calculation
         if (!HasStamina())
@@ -35,7 +36,7 @@ public class PlayerMovement_M : MonoBehaviour
         }
         else if (isMoving)
         {
-            player.stats.baseSpeed = Mathf.MoveTowards(player.stats.baseSpeed, player.stats.MaxSpeeed, player.stats.acceleration * Time.fixedDeltaTime);
+            player.stats.baseSpeed = Mathf.MoveTowards(player.stats.baseSpeed, player.stats.MaxSpeed, player.stats.acceleration * Time.fixedDeltaTime);
         }
         else
         {
@@ -44,16 +45,16 @@ public class PlayerMovement_M : MonoBehaviour
 
         // Apply all modifiers
         float modifierSpeed = player.stats.staminaSpeedModifier * player.stats.consumableSpeedModifier * player.stats.terrainSpeedModifier * player.stats.currentWeightModifier * player.stats.WEATHER_SPEED_MODIFIER;
-
+        
         player.stats.moveSpeed = Mathf.Max(0f, player.stats.baseSpeed * modifierSpeed);
 
         // Actual current speed (zero when stationary)
-        player.stats.currentSpeed = isMoving ? player.stats.moveSpeed : 0f;        
-        
+        player.stats.currentSpeed = isMoving ? player.stats.moveSpeed : 0f;
+        isMoving = isMoving && player.stats.currentSpeed > 0.001f;
         // Apply movement
-        player.rb.MovePosition( player.rb.position + moveInput * player.stats.currentSpeed * Time.fixedDeltaTime);
-        
-        if (moveInput.x < -0.01f) 
+        player.rb.MovePosition(player.rb.position + moveInput * player.stats.currentSpeed * Time.fixedDeltaTime);
+
+        if (moveInput.x < -0.01f)
         {
             player.transform.localScale = new Vector3(
                 Mathf.Abs(player.transform.localScale.x),
@@ -69,8 +70,24 @@ public class PlayerMovement_M : MonoBehaviour
                 player.transform.localScale.z
             );
         }
-    }
 
+        // Compensate player flip for chat bubble
+        Vector3 bubbleScale = chatBubbleCanvas.localScale;
+
+        bubbleScale.x = Mathf.Abs(bubbleScale.x) *
+                        Mathf.Sign(player.transform.localScale.x);
+
+        chatBubbleCanvas.localScale = bubbleScale;
+
+        if (isMoving)
+        {
+            player.sound.walk();
+        }
+        else
+        {
+            player.sound.stopWalk();
+        }
+    }
 
     public bool HasStamina()
     {
@@ -87,14 +104,6 @@ public class PlayerMovement_M : MonoBehaviour
     //Publics
     public bool IsMoving()
     {
-        Vector2 inputMove = player.gameInput.GetMoveVectorNormalized();
-        if (inputMove.magnitude > 0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        return isMoving;
     }
 }
