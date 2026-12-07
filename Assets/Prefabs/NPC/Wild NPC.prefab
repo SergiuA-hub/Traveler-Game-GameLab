@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3000
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6598781942486899075, guid: 36ef2ebeb8324344fbb2c19fbbb8286c, type: 3}
+  m_Sprite: {fileID: -2920249984930204484, guid: f66fb92bd02b9d049a71b26ddc3390a6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4991,16 +4991,16 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5666172754486696746}
   serializedVersion: 8
-  lengthInSec: 1
+  lengthInSec: 2
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
-  emitterVelocityMode: 1
+  emitterVelocityMode: 0
   looping: 0
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -5066,8 +5066,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.9
-      minScalar: 0.6
+      scalar: 1.5
+      minScalar: 1
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -5554,14 +5554,14 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 1
-    maxNumParticles: 1000
+    maxNumParticles: 150
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
     gravityModifier:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: -0.05
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -5691,7 +5691,7 @@ ParticleSystem:
     m_UseMeshColors: 1
     alignToDirection: 0
     m_Texture: {fileID: 0}
-    m_TextureClipChannel: 0
+    m_TextureClipChannel: 1
     m_TextureClipThreshold: 0
     m_TextureUVChannel: 0
     m_TextureColorAffectsParticles: 1
@@ -5701,7 +5701,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 1
+      value: 1.5
       mode: 0
       spread: 0
       speed:
@@ -9719,7 +9719,7 @@ ParticleSystemRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
+  m_MotionVectors: 0
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
@@ -9841,12 +9841,20 @@ MonoBehaviour:
   targetPos: {x: 0, y: 0}
   isMoving: 0
   jumpAttackTimer: 0
+  damage: 10
   isAttcking: 0
   jumpAttackCharge: 0
   prepareJumpAttackTime: 1
+  delayJump: 0
+  awayDir: {x: 0, y: 0, z: 0}
+  spreadAngle: 0
+  minDist: 0
+  maxDist: 0
+  stunedTime: 0
   currentState: 0
   chargeVFX: {fileID: 1043703541883725782}
   attackVFX: {fileID: 4563738612749959325}
+  npcRenderer: {fileID: 0}
   attackRange: 0.5
   chaseDistance: 10
   patrolArea: {fileID: 0}
