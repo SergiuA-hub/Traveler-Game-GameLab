@@ -429,7 +429,7 @@ public class SoundManager : MonoBehaviour
         introSoundSource.Stop();
         introSoundSource = null;
 
-        GameServices.Instance.player.UnRoot();
+        //GameServices.Instance.player.UnRoot();
 
         if (backgroundMusicPlaying)
             startBackgroundMusic();
