@@ -14,8 +14,6 @@ public class LayerOrder : MonoBehaviour
         }
     }
 
-    
-
     void Update()
     {
         

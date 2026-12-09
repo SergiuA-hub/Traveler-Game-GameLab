@@ -31,7 +31,7 @@ public class WizardManager : MonoBehaviour
     public List<AudioClip> thirstyRemarks;
     public List<AudioClip> hpLoseRemarks;
     private bool pendingReplica;
-    private bool pendingSpell;
+    
     private int lastReplicaIndex = -1;
     public void Start()
     {
@@ -53,7 +53,6 @@ public class WizardManager : MonoBehaviour
         wizardAudioSource.Play();
 
         pendingReplica = minutesLeft > 0;
-        pendingSpell = minutesLeft <= 0;
     }
 
     //called by WizardInteraction button
@@ -108,7 +107,6 @@ public class WizardManager : MonoBehaviour
     public void stopWizardSound()
     {
         pendingReplica = false;
-        pendingSpell = false;
 
         wizardAudioSource.Stop();
         wizardAudioSource.loop = false;
@@ -116,7 +114,7 @@ public class WizardManager : MonoBehaviour
 
     private void Update()
     {
-        if (!pendingReplica && !pendingSpell)
+        if (!pendingReplica)
             return;
 
         if (!Application.isFocused)
@@ -124,6 +122,8 @@ public class WizardManager : MonoBehaviour
 
         if (wizardAudioSource.isPlaying)
             return;
+        
+        pendingReplica = false;
 
         playRandomReplica();
 
@@ -164,7 +164,7 @@ public class WizardManager : MonoBehaviour
         if (wizardAudioSource.isPlaying)
             return;
 
-        if (pendingReplica || pendingSpell)
+        if (pendingReplica)
             return;
 
         if (WizardInteractionUI.activeInHierarchy)
