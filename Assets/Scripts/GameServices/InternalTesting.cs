@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class InternalTesting : MonoBehaviour
 {
@@ -114,6 +116,11 @@ public class InternalTesting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Keyboard.current != null &&
+            Keyboard.current.leftCtrlKey.wasPressedThisFrame)
+        {
+            // Do something
+            debugButton.SetActive(!debugButton.activeSelf);
+        }
     }
 }
