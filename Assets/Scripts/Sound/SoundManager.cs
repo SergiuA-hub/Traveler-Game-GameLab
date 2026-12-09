@@ -404,7 +404,7 @@ public class SoundManager : MonoBehaviour
         if (introSoundSource.time >= introSoundSource.clip.length - 0.1f)
         {
             introSoundSource = null;
-            GameServices.Instance.player.UnRoot();
+            //GameServices.Instance.player.UnRoot();
 
             if(backgroundMusicPlaying)
                 startBackgroundMusic();
@@ -429,7 +429,7 @@ public class SoundManager : MonoBehaviour
         introSoundSource.Stop();
         introSoundSource = null;
 
-        GameServices.Instance.player.UnRoot();
+        //GameServices.Instance.player.UnRoot();
 
         if (backgroundMusicPlaying)
             startBackgroundMusic();
