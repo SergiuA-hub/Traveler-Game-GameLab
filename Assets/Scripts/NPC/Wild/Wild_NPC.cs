@@ -57,13 +57,13 @@ public class Wild_NPC : MonoBehaviour
     
     
     //More for animations
-    [SerializeField] private SpriteRenderer npcRenderer;
+   
 
 
     [Header("Areas")]
     [SerializeField] private float attackRange;
     [SerializeField] private float chaseDistance;
-    [SerializeField] private Collider2D patrolArea;
+    [SerializeField] public Collider2D patrolArea;
 
     private void Awake()
     {
@@ -73,8 +73,6 @@ public class Wild_NPC : MonoBehaviour
     }
     private void Update()
     {
-        GameServices.Instance.gameInput.OnRightPressed += GameInput_OnRightPressed;
-        GameServices.Instance.gameInput.OnLeftPressed += GameInput_OnLeftPressed;
         
         HandleStates(currentState);
 
@@ -82,24 +80,7 @@ public class Wild_NPC : MonoBehaviour
         
     }
 
-    private void GameInput_OnRightPressed(object sender, System.EventArgs e)
-    {
-        Player_M player = GameServices.Instance.player;
-        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + (Vector3.right/2 ), Time.deltaTime);
-
-        GameServices.Instance.wildNpcMinigame.StopMinigame();
-        ChangeState(Wild_NPC_State.Stun);
-    }
-
-    private void GameInput_OnLeftPressed(object sender, System.EventArgs e)
-    {
-
-        Player_M player = GameServices.Instance.player;
-        player.transform.position = Vector2.MoveTowards(player.transform.position, player.transform.position + (Vector3.left / 2), 3 * Time.deltaTime);
-
-        GameServices.Instance.wildNpcMinigame.StopMinigame();
-        ChangeState(Wild_NPC_State.Stun);
-    }
+    
 
     private void HandleStates(Wild_NPC_State state)
     {
@@ -156,7 +137,7 @@ public class Wild_NPC : MonoBehaviour
         }
 
         //activate player Visual 
-        GameServices.Instance.player.visual.DangerLightHandler(DistanceFromPlayer());
+        //GameServices.Instance.player.visual.DangerLightHandler(DistanceFromPlayer());
 
     }
     private void Idle()
@@ -238,7 +219,7 @@ public class Wild_NPC : MonoBehaviour
     {
         jumpAttackTimer = 0;
         GameServices.Instance.player.spriteContainer.gameObject.SetActive(false);
-        npcRenderer.gameObject.SetActive(false);
+        
         GameServices.Instance.player.Root();
         attackVFX.Play();
 
@@ -246,7 +227,7 @@ public class Wild_NPC : MonoBehaviour
         
         
         GameServices.Instance.player.spriteContainer.gameObject.SetActive(true);
-        npcRenderer.gameObject.SetActive(true);
+       
         GameServices.Instance.player.UnRoot();
         GameServices.Instance.player.TakeDamage(damage);
 
@@ -259,7 +240,6 @@ public class Wild_NPC : MonoBehaviour
     {
         //Wait a second and start VFX
         chargeVFX.Play();
-        GameServices.Instance.wildNpcMinigame.StartMinigame();
         
         transform.position = Vector3.MoveTowards(transform.position, GameServices.Instance.player.transform.position, sprintSpeed * Time.deltaTime);
        
@@ -267,7 +247,7 @@ public class Wild_NPC : MonoBehaviour
         {
             ChangeState (Wild_NPC_State.Attack);
         }
-        //Start minigame to A AND D
+        
     }
 
     private void Return()
@@ -352,7 +332,10 @@ public class Wild_NPC : MonoBehaviour
         return bounds.center;
     }
 
-    
+    public void SetPatrolArea(Collider2D area)
+    {
+        patrolArea = area;
+    }
 
     private bool CanChase()
     {
@@ -376,7 +359,7 @@ public class Wild_NPC : MonoBehaviour
         return target;
     }
     
-    //Minigame 
+    
 
     //Pentru special attack
     private IEnumerator Wait()
