@@ -120,7 +120,8 @@ public class InternalTesting : MonoBehaviour
             Keyboard.current.leftCtrlKey.wasPressedThisFrame)
         {
             // Do something
-            debugButton.SetActive(!debugButton.activeSelf);
+            if(GameServices.Instance.internalTesting)
+                debugButton.SetActive(!debugButton.activeSelf);
         }
     }
 }

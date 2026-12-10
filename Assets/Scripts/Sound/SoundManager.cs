@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public class SoundManager : MonoBehaviour
@@ -73,6 +74,7 @@ public class SoundManager : MonoBehaviour
 
     public void playEatSound()
     {
+        Debug.Log("Sound manager - Calling playEatSound.");
         playerSoundSource.clip = eatSound;
         playerSoundSource.loop = false;
         playerSoundSource.Play();
@@ -80,6 +82,7 @@ public class SoundManager : MonoBehaviour
 
     public void playDrinkSound()
     {
+        Debug.Log("Sound manager - Calling playDrinkSound.");
         playerSoundSource.clip = drinkSound;
         playerSoundSource.loop = false;
         playerSoundSource.Play();
@@ -93,6 +96,7 @@ public class SoundManager : MonoBehaviour
 
     public void stopPlayerSounds()
     {
+        Debug.Log("STOP PLAYER SOUND");
         playerSoundSource.Stop();
     }
 
@@ -395,7 +399,15 @@ public class SoundManager : MonoBehaviour
     }
 
     public void Update()
-    {
+    {        
+        if (Keyboard.current != null &&
+            Keyboard.current.rightAltKey.wasPressedThisFrame)
+        {
+            backgroundMusicPlaying = !backgroundMusicPlaying;
+            backgroundMusic.Stop();
+            if(backgroundMusicPlaying)
+                startBackgroundMusic();
+        }
         if (introSoundSource == null)
             return;
 
@@ -419,6 +431,8 @@ public class SoundManager : MonoBehaviour
             backgroundMusic.loop = true;
             backgroundMusic.Play();
         }
+
+        
     }
 
     public void skipIntro()

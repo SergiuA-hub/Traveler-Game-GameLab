@@ -334,6 +334,10 @@ public class SettlementsManager : MonoBehaviour
             {
                 if (currentItemSelected.tradeSettlementItem.amount == 0)
                     return;
+
+                if (cityUI.ReturnCurentSliderValue() == 0)
+                    return;
+
                 //Debug.Log($"SETTLEMENT IS SELLING {currentItemSelected.tradeSettlementItem.resource.itemName} with prce {currentItemSelected.tradeSettlementItem.price}");
 
                 //Check player money & space in backpack

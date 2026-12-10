@@ -74,28 +74,33 @@ public class CookingPotUI : MonoBehaviour
 
         foreach (var res in player.invetory.Inventory)
         {
+            int availableAmount = res.amount - campManager.getTempAmount(res.resourceSO);
+
             if (res.resourceSO.resourceType.Contains(ResourceType.Eat))
             {
-                int amount = res.amount - campManager.getTempAmount(res.resourceSO);
-                if (amount <= 0)
+                if (availableAmount <= 0)
                     continue;
 
                 foodCoutner++;
+
                 GameObject go = Instantiate(CookingResourcePrefab, foodList.transform);
-                go.GetComponent<CookingResourcePrefab>().setup(new ResourceAmount(res.resourceSO, res.amount), this);
+                go.GetComponent<CookingResourcePrefab>()
+                    .setup(new ResourceAmount(res.resourceSO, availableAmount), this);
             }
 
             if (res.resourceSO.resourceType.Contains(ResourceType.Drink))
             {
-                int amount = res.amount - campManager.getTempAmount(res.resourceSO);
-                if (amount <= 0)
+                if (availableAmount <= 0)
                     continue;
 
                 drinkCoutner++;
+
                 GameObject go = Instantiate(CookingResourcePrefab, drinkList.transform);
-                go.GetComponent<CookingResourcePrefab>().setup(new ResourceAmount(res.resourceSO, res.amount), this);
+                go.GetComponent<CookingResourcePrefab>()
+                    .setup(new ResourceAmount(res.resourceSO, availableAmount), this);
             }
         }
+
         updateCoutnerList();
     }
 
@@ -175,31 +180,41 @@ public class CookingPotUI : MonoBehaviour
 
     public void consume(ResourceAmount item)
     {
-        float amount = item.amount - campManager.getTempAmount(item.resourceSO);
-        if(amount < 0)
+        if (item.amount <= 0)
             return;
 
         if (item.resourceSO.resourceType.Contains(ResourceType.Eat))
         {
-            bool hungerFull = player.stats.currentHunger + campManager.getFoodAmount() >= player.stats.maxHunger;
-            bool hpFull = player.stats.currentHp + campManager.getHPAmount() >= player.stats.maxHp;
+            bool hungerFull =
+                player.stats.currentHunger + campManager.getFoodAmount()
+                >= player.stats.maxHunger;
+
+            bool hpFull =
+                player.stats.currentHp + campManager.getHPAmount()
+                >= player.stats.maxHp;
 
             if (hungerFull && hpFull)
                 return;
 
+            Debug.Log("Calling playEatSound.");
             GameServices.Instance.soundManager.playEatSound();
         }
 
         if (item.resourceSO.resourceType.Contains(ResourceType.Drink))
         {
-            
-            if (player.stats.currentThirst + campManager.getDrinkAmount() >= player.stats.maxThirst)
+            bool thirstFull =
+                player.stats.currentThirst + campManager.getDrinkAmount()
+                >= player.stats.maxThirst;
+
+            if (thirstFull)
                 return;
 
+            Debug.Log("Calling playDrinkSound.");
             GameServices.Instance.soundManager.playDrinkSound();
         }
 
         campManager.addResourceToCampUsage(item.resourceSO);
+
         item.amount--;
 
         updateQTY(item);
@@ -234,6 +249,11 @@ public class CookingPotUI : MonoBehaviour
                 CookingResourcePrefab coockingRes = UIItem.GetComponent<CookingResourcePrefab>();
                 if (coockingRes.hasRes(item.resourceSO))
                 {
+                    if (item.amount <= 0)
+                    {
+                        Destroy(UIItem.gameObject);
+                        return;
+                    }
                     coockingRes.updateQTY();
                     return;
                 }
