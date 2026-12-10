@@ -402,7 +402,7 @@ public class CityUI : MonoBehaviour
 
         TierDisplayPanel.SetActive(false);
         additionalInfo.gameObject.SetActive(true);
-        additionalInfo.text = $"Current resource is not needed by the settlement. It will be bought at a price of {GlobalSettingsManager.UNWANTED_GOOD_PRICE_MULTIPLIER * resToShowTier.baseValue}";        
+        additionalInfo.text = $"Current resource is not needed here. Settlement will buy it at a price of {GlobalSettingsManager.UNWANTED_GOOD_PRICE_MULTIPLIER * resToShowTier.baseValue}";        
     }
 
     private void SetTierList(SettlementGood settlemeGood)

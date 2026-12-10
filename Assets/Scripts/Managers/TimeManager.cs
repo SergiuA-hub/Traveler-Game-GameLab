@@ -107,15 +107,15 @@ public class TimeManager : MonoBehaviour
         //    time_stopped = true;
         //}
 
-        if (keyboard.digit1Key.wasPressedThisFrame)
-        {
-            normalTime();
-        }
+        //if (keyboard.digit1Key.wasPressedThisFrame)
+        //{
+        //    normalTime();
+        //}
 
-        if (keyboard.digit2Key.wasPressedThisFrame)
-        {
-            SetTimeSpeed(GlobalSettingsManager.HOUR_DURATION / 2);
-        }
+        //if (keyboard.digit2Key.wasPressedThisFrame)
+        //{
+        //    SetTimeSpeed(GlobalSettingsManager.HOUR_DURATION / 2);
+        //}
 
         //if (keyboard.digit3Key.wasPressedThisFrame)
         //{

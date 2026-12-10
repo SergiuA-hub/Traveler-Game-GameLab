@@ -204,7 +204,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4426882595096251652}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
   m_Name: 
@@ -255,10 +255,14 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.020183861, y: 0.07736796}
-      - {x: 1.2145402, y: 0.69472957}
-      - {x: 0.2990036, y: 1.2701583}
-      - {x: -1.232494, y: 0.6897626}
+    - - {x: 0.007342994, y: -0.012088597}
+      - {x: 0.9487345, y: 0.33705974}
+      - {x: 1.3007557, y: 0.7724135}
+      - {x: 0.9045563, y: 1.2563968}
+      - {x: 0.76304626, y: 1.5213089}
+      - {x: -0.44121552, y: 1.2738094}
+      - {x: -0.84563446, y: 1.0695171}
+      - {x: -1.4286076, y: 0.63815165}
   m_UseDelaunayMesh: 1
 --- !u!114 &5005689542461747610
 MonoBehaviour:
@@ -307,7 +311,7 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.73, y: 0.68}
+  m_Offset: {x: 1.63, y: 1.17}
   m_Radius: 1
 --- !u!1 &5976173941920332255
 GameObject:
@@ -318,7 +322,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3596698458295074046}
-  - component: {fileID: 7437885447100087747}
   - component: {fileID: 3227660511903543746}
   m_Layer: 6
   m_Name: Npc_Informer_animated_blue
@@ -336,25 +339,13 @@ Transform:
   m_GameObject: {fileID: 5976173941920332255}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.708, y: 0.726, z: -1}
+  m_LocalPosition: {x: 1.681, y: 1.243, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4139192729203117544}
   m_Father: {fileID: 2804349820060396967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7437885447100087747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5976173941920332255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
 --- !u!58 &3227660511903543746
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -403,6 +394,7 @@ GameObject:
   - component: {fileID: 5913489241578760753}
   - component: {fileID: 7634275673629518563}
   - component: {fileID: 4614152765463827211}
+  - component: {fileID: 4518346020548045351}
   m_Layer: 6
   m_Name: NPCTRAVEL
   m_TagString: Untagged
@@ -540,3 +532,15 @@ MonoBehaviour:
   interestedReplicas: []
   notInterestedReplicas: []
   chatBubble: {fileID: 0}
+--- !u!114 &4518346020548045351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6402533656519951411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0821b8024603d04685683dbad184cd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LayerOrder
