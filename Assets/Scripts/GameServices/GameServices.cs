@@ -11,6 +11,7 @@ public class GameServices : MonoBehaviour
 
     [Header("Managers")]
     public TimeManager timeManager;
+    public GameInput input;
     public NpcManager npcManager;
     public WeatherManager weatherManager;
     public NewCampManager campManager;
@@ -24,10 +25,15 @@ public class GameServices : MonoBehaviour
     public SoundManager soundManager;
     public WeatherVisualManager weatherVisual;
     public SaboteurManager saboteurManager;
+    [Header("Wild NPC")]
+    public FightStarter fightStarter;
 
-    public UiManager uiManager;
+    public WildMinigame wildMinigame;
+    
+
 
     [Header("UI")]
+    public UiManager uiManager;
     public HUDScript HUD;
     public TraderNpcUI traderNpcUI;
     public BarterNpcUI barterNpcUI;

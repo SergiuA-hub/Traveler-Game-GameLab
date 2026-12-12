@@ -136,6 +136,15 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Minigame"",
+                    ""type"": ""Button"",
+                    ""id"": ""6b433c97-3508-4957-a0ff-366eb16dc38b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -237,6 +246,17 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
                     ""action"": ""Testing[G]"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""94937876-18e6-4bfe-98aa-f09dcb4e673b"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Minigame"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -250,6 +270,7 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
         m_Player_Invetory = m_Player.FindAction("Invetory", throwIfNotFound: true);
         m_Player_TestingG = m_Player.FindAction("Testing[G]", throwIfNotFound: true);
+        m_Player_Minigame = m_Player.FindAction("Minigame", throwIfNotFound: true);
     }
 
     ~@PlayerInputAction()
@@ -335,6 +356,7 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Pause;
     private readonly InputAction m_Player_Invetory;
     private readonly InputAction m_Player_TestingG;
+    private readonly InputAction m_Player_Minigame;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -366,6 +388,10 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/TestingG".
         /// </summary>
         public InputAction @TestingG => m_Wrapper.m_Player_TestingG;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Minigame".
+        /// </summary>
+        public InputAction @Minigame => m_Wrapper.m_Player_Minigame;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -407,6 +433,9 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
             @TestingG.started += instance.OnTestingG;
             @TestingG.performed += instance.OnTestingG;
             @TestingG.canceled += instance.OnTestingG;
+            @Minigame.started += instance.OnMinigame;
+            @Minigame.performed += instance.OnMinigame;
+            @Minigame.canceled += instance.OnMinigame;
         }
 
         /// <summary>
@@ -433,6 +462,9 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
             @TestingG.started -= instance.OnTestingG;
             @TestingG.performed -= instance.OnTestingG;
             @TestingG.canceled -= instance.OnTestingG;
+            @Minigame.started -= instance.OnMinigame;
+            @Minigame.performed -= instance.OnMinigame;
+            @Minigame.canceled -= instance.OnMinigame;
         }
 
         /// <summary>
@@ -508,5 +540,12 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnTestingG(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Minigame" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMinigame(InputAction.CallbackContext context);
     }
 }

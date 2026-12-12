@@ -10,6 +10,7 @@ public class GameInput : MonoBehaviour
     public event EventHandler OnInventory;
 
     public event EventHandler OnPauseGame;
+    public event EventHandler OnMinigame;
     
     //Testing {G}
     public event EventHandler OnTesting;
@@ -23,9 +24,15 @@ public class GameInput : MonoBehaviour
         inputs.Player.Invetory.performed += Invetory_performed;
         inputs.Player.Pause.performed += Pause_performed;
         inputs.Player.TestingG.performed += TestingG_performed;
+
+        //Minigame
+        inputs.Player.Minigame.performed += Minigame_performed;
     }
 
-    
+    private void Minigame_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnMinigame?.Invoke(this, EventArgs.Empty);
+    }
 
     private void Invetory_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
